@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QweYsv9hO6ZkCkCNRz/j/dOH7fDb7pgkhFrPUp5Hnyw='; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://arabibazi.arabibazi.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-R503do1sciPJ/dj4GXgdJcy82AfqaUojlqI5KoxJEY0='; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://arabibazi.arabibazi.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-title" content="پنل معلم">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>پنل معلم · عربی‌بازی</title>
@@ -379,6 +379,37 @@ label.btn{cursor:pointer}
 .warn{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--bad) 16%,transparent);border:1px solid color-mix(in srgb,var(--bad) 45%,transparent);font-weight:700}
 .toast{position:fixed;left:0;right:0;inset-inline:0;margin-left:auto;margin-right:auto;margin-inline:auto;width:max-content;max-width:86%;bottom:calc(env(safe-area-inset-bottom) + 90px);z-index:60;padding:10px 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:800;box-shadow:0 10px 30px -10px #000}
 .fx .toast{animation:pop .3s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{transform:scale(.6);opacity:0}}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.game{display:grid;align-content:start;gap:3px;padding:14px;text-align:start;color:var(--ink);border-radius:var(--radius)}
+.game .gi{font-size:24px;line-height:1}.game b{font-size:15px}.game small{color:var(--dim);font-size:12px;line-height:1.5}
+.game.gb{box-shadow:inset 0 0 0 1px #06B6D4,0 10px 30px -18px #06B6D4}.game.gf{box-shadow:inset 0 0 0 1px #F59E0B,0 10px 30px -18px #F59E0B}
+.bbar{display:none;height:6px;border-radius:6px;background:rgba(127,127,127,.18);overflow:hidden;margin:-4px 0 10px}
+.bbar i{display:block;height:100%;background:linear-gradient(90deg,#06B6D4,#7C3AED);transform-origin:left}[dir=rtl] .bbar i{transform-origin:right}
+#play.bz .bbar{display:block}#play.bz .pbot,#play.bz .qtip{display:none}#play.bz .timer{color:#06B6D4;font-weight:800}
+.an.dead{filter:grayscale(1);opacity:.85}
+.lgr{grid-template-columns:34px 1fr auto auto}.lgr.up{border-inline-start:3px solid #34D399}.lgr.dn{border-inline-start:3px solid #FB7185}
+.lgr .mv{font-style:normal;font-size:11px;font-weight:800}.mv.u{color:#34D399}.mv.d{color:#FB7185}
+.lgz{display:block;margin-top:8px}.live{margin:8px 0 0;font-size:13px;color:var(--sage);font-weight:700}
+.delta{margin:6px 0 0;font-weight:800;font-size:13px}.delta.u{color:#34D399}.delta.d{color:#FB7185}
+.bdg{margin-top:12px;padding:14px}.bdr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.bd{display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:14px;background:rgba(127,127,127,.1);opacity:.4;filter:grayscale(1)}
+.bd.on{opacity:1;filter:none;box-shadow:0 0 0 1px var(--gold)}.bd i{font-style:normal;font-size:22px}.bd small{font-size:10.5px;color:var(--dim);text-align:center;min-height:13px}
+#duel{padding-bottom:calc(env(safe-area-inset-bottom) + 16px)}.dsc{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.dbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dside{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:99px;background:rgba(127,127,127,.12);border:1px solid transparent;font-size:14px}
+.dside .en{font-weight:800;font-variant-numeric:tabular-nums}#dS0 b{color:#38BDF8}#dS1 b{color:#F59E0B}
+.dside.on{border-color:var(--gold);box-shadow:0 0 18px -6px var(--gold)}.dside.atk b::after{content:" ⚽";font-size:12px}
+.pitchw{padding:6px;margin:10px 0 6px;border-radius:var(--radius)}#dPitch{display:block;margin:auto;height:min(50vh,540px);width:auto;max-width:100%}
+#dPitch .pf{fill:#0F3D2E}#dPitch .ps{fill:#124A37}#dPitch .pl{fill:none;stroke:rgba(255,255,255,.5);stroke-width:.5}#dPitch .gl{fill:#fff}
+.pp circle{stroke:rgba(0,0,0,.35);stroke-width:.5}.pp.t0 circle{fill:#38BDF8}.pp.t1 circle{fill:#F59E0B}
+.pp text{font:900 3px var(--font);fill:#0D0E15;text-anchor:middle;pointer-events:none}.pp text.cs{font-size:3.6px;fill:#FDE68A;stroke:#0D0E15;stroke-width:.7px;paint-order:stroke}
+.pp.car circle{stroke:#fff;stroke-width:1}.pp.tg{cursor:pointer}.pp.tg circle{stroke:#FDE68A;stroke-width:.8;stroke-dasharray:1.2 .8}.pp.tg.no{opacity:.5}
+.pp.mk circle{stroke:#FB7185;stroke-width:1.1}.pp.pr circle{stroke:#fff;stroke-width:.7;stroke-dasharray:.8 .8}
+#dBall circle{fill:#fff;stroke:#111;stroke-width:.4}.fx .pp,.fx #dBall{transition:transform .4s cubic-bezier(.3,.7,.3,1)}
+.dmsg{text-align:center;font-size:14px;margin:4px 0 8px;min-height:21px}.dacts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dacts .btn{padding:10px 13px;font-size:14px;min-height:44px}.dlog{text-align:center;color:var(--dim);font-size:12.5px;margin:10px 0 0;min-height:18px}
+.drq{position:fixed;left:12px;right:12px;inset-inline:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:40;padding:14px;max-height:82vh;overflow:auto;max-width:620px;margin:auto}
+.drq .prompt{margin:6px 0}.drq .stem{font-size:20px;margin:4px 0 10px}.drq .opts{display:grid;gap:8px}
 
 .tp{padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 40px);display:grid;gap:12px}
 .tp section{display:grid;gap:12px}
@@ -414,6 +445,7 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink-di
 .cb{grid-column:1/-1;height:7px;border-radius:7px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}.cb i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--gold),var(--sage))}
 .lgr{padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .chks{display:grid;gap:6px;margin:8px 0}.chks .chk{display:flex;gap:8px;align-items:center;font-size:14px}
+.nrq{margin:10px 0;padding:12px}.nrq.warn{border:1px solid #F59E0B}.nrq p{margin:0 0 8px}.nrq .dv{align-items:center;margin:6px 0}.nrq .dv span{font-size:13px}
 </style>
 </head>
 <body>
@@ -464,6 +496,7 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink-di
     <div class="row2"><button class="btn" data-act="import">افزودن</button><label class="btn ghost">از فایل<input type="file" id="impFile" multiple hidden accept=".txt,.json,text/plain"></label></div>
     <p class="msg" id="impMsg"></p>
    </div>
+   <div id="nreq"></div><div class="card" id="nOut" hidden></div>
    <div id="cls"></div>
    <div class="seg" id="gf"><button data-act="gf" data-g="0">همه</button><button data-act="gf" data-g="10">دهم</button><button data-act="gf" data-g="11">یازدهم</button><button data-act="gf" data-g="12">دوازدهم</button></div>
    <input class="inp search" id="q" type="search" placeholder="جست‌وجوی اسم…">
@@ -531,7 +564,7 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink-di
 </main>
 <div class="scrim" id="dlgScrim" hidden></div>
 <div class="dlg" id="dlg" role="alertdialog" aria-modal="true" hidden><div class="card"></div></div>
-<script>var APP={"version":"2.0.5","site":"https://abmohammadzadeh85-lgtm.github.io/arabi/","chapters":{"10":{"1":"درس ۱: صیغه‌های فعل و ضمیرها","2":"درس ۲: عددها","3":"درس ۳: شکل فعل‌ها (۱): استفعال، افتعال، انفعال، تفعّل","4":"درس ۴: شکل فعل‌ها (۲): افعال، تفعیل، مفاعله، تفاعل","5":"درس ۵: جملهٔ فعلیه و اسمیه","6":"درس ۶: فعل مجهول","7":"درس ۷: جار و مجرور و نون وقایه","8":"درس ۸: اسم فاعل، اسم مفعول، اسم مبالغه","90":"سؤال‌های معلم"},"11":{"1":"درس ۱: اسم تفضیل و اسم مکان","2":"درس ۲: اسلوب شرط و ادات آن","3":"درس ۳: معرفه و نکره","4":"درس ۴: جملهٔ بعد از نکره","5":"درس ۵: ترجمهٔ فعل مضارع (۱)","6":"درس ۶: ترجمهٔ فعل مضارع (۲) و انواع «لا»","7":"درس ۷: معانی افعال ناقصه","8":"مرور: مرور انواع و زمان فعل (جزوهٔ کلاس)","90":"سؤال‌های معلم"},"12":{"1":"درس ۱: حروف مشبهة بالفعل و لای نفی جنس","2":"درس ۲: حال","3":"درس ۳: استثنا و حصر","4":"درس ۴: مفعول مطلق","90":"سؤال‌های معلم"}},"lessons":{"10":{"1":["ذاكَ هُوَ اللّٰهُ","صیغه‌های فعل و ضمیرها"],"2":["اَلْمَواعِظُ الْعَدَدِيَّةُ","عددها"],"3":["مَطَرُ السَّمَكِ","شکل فعل‌ها (۱): استفعال، افتعال، انفعال، تفعّل"],"4":["اَلتَّعايُشُ السِّلْمِيُّ","شکل فعل‌ها (۲): افعال، تفعیل، مفاعله، تفاعل"],"5":["هٰذا خَلْقُ اللّٰهِ","جملهٔ فعلیه و اسمیه"],"6":["ذوالْقَرْنَيْنِ","فعل مجهول"],"7":["يا مَنْ فِي الْبِحارِ عَجائِبُهُ","جار و مجرور و نون وقایه"],"8":["صِناعَةُ التَّلْميعِ","اسم فاعل، اسم مفعول، اسم مبالغه"]},"11":{"1":["مِنْ آياتِ الْأَخْلاقِ","اسم تفضیل و اسم مکان"],"2":["في مَحْضَرِ الْمُعَلِّمِ","اسلوب شرط و ادات آن"],"3":["عَجائِبُ الْأَشْجارِ","معرفه و نکره"],"4":["آدابُ الْكَلامِ","جملهٔ بعد از نکره"],"5":["اَلْكَذِبُ مِفْتاحٌ لِكُلِّ شَرٍّ","ترجمهٔ فعل مضارع (۱)"],"6":["آنِه ماري شيمِل","ترجمهٔ فعل مضارع (۲) و انواع «لا»"],"7":["تَأْثيرُ اللُّغَةِ الْفارِسِيَّةِ","معانی افعال ناقصه"],"8":["مُراجَعَةٌ","مرور انواع و زمان فعل (جزوهٔ کلاس)"]},"12":{"1":["اَلدّينُ وَ التَّدَيُّنُ","حروف مشبهة بالفعل و لای نفی جنس"],"2":["مَكَّةُ الْمُكَرَّمَةُ وَ الْمَدينَةُ الْمُنَوَّرَةُ","حال"],"3":["اَلْكُتُبُ طَعامُ الْفِكْرِ","استثنا و حصر"],"4":["اَلْفَرَزْدَقُ","مفعول مطلق"]}},"server":"https://arabibazi.arabibazi.workers.dev/"};
+<script>var APP={"version":"2.1.0","site":"https://abmohammadzadeh85-lgtm.github.io/arabi/","chapters":{"10":{"1":"درس ۱: صیغه‌های فعل و ضمیرها","2":"درس ۲: عددها","3":"درس ۳: شکل فعل‌ها (۱): استفعال، افتعال، انفعال، تفعّل","4":"درس ۴: شکل فعل‌ها (۲): افعال، تفعیل، مفاعله، تفاعل","5":"درس ۵: جملهٔ فعلیه و اسمیه","6":"درس ۶: فعل مجهول","7":"درس ۷: جار و مجرور و نون وقایه","8":"درس ۸: اسم فاعل، اسم مفعول، اسم مبالغه","90":"سؤال‌های معلم"},"11":{"1":"درس ۱: اسم تفضیل و اسم مکان","2":"درس ۲: اسلوب شرط و ادات آن","3":"درس ۳: معرفه و نکره","4":"درس ۴: جملهٔ بعد از نکره","5":"درس ۵: ترجمهٔ فعل مضارع (۱)","6":"درس ۶: ترجمهٔ فعل مضارع (۲) و انواع «لا»","7":"درس ۷: معانی افعال ناقصه","8":"مرور: مرور انواع و زمان فعل (جزوهٔ کلاس)","90":"سؤال‌های معلم"},"12":{"1":"درس ۱: حروف مشبهة بالفعل و لای نفی جنس","2":"درس ۲: حال","3":"درس ۳: استثنا و حصر","4":"درس ۴: مفعول مطلق","90":"سؤال‌های معلم"}},"lessons":{"10":{"1":["ذاكَ هُوَ اللّٰهُ","صیغه‌های فعل و ضمیرها"],"2":["اَلْمَواعِظُ الْعَدَدِيَّةُ","عددها"],"3":["مَطَرُ السَّمَكِ","شکل فعل‌ها (۱): استفعال، افتعال، انفعال، تفعّل"],"4":["اَلتَّعايُشُ السِّلْمِيُّ","شکل فعل‌ها (۲): افعال، تفعیل، مفاعله، تفاعل"],"5":["هٰذا خَلْقُ اللّٰهِ","جملهٔ فعلیه و اسمیه"],"6":["ذوالْقَرْنَيْنِ","فعل مجهول"],"7":["يا مَنْ فِي الْبِحارِ عَجائِبُهُ","جار و مجرور و نون وقایه"],"8":["صِناعَةُ التَّلْميعِ","اسم فاعل، اسم مفعول، اسم مبالغه"]},"11":{"1":["مِنْ آياتِ الْأَخْلاقِ","اسم تفضیل و اسم مکان"],"2":["في مَحْضَرِ الْمُعَلِّمِ","اسلوب شرط و ادات آن"],"3":["عَجائِبُ الْأَشْجارِ","معرفه و نکره"],"4":["آدابُ الْكَلامِ","جملهٔ بعد از نکره"],"5":["اَلْكَذِبُ مِفْتاحٌ لِكُلِّ شَرٍّ","ترجمهٔ فعل مضارع (۱)"],"6":["آنِه ماري شيمِل","ترجمهٔ فعل مضارع (۲) و انواع «لا»"],"7":["تَأْثيرُ اللُّغَةِ الْفارِسِيَّةِ","معانی افعال ناقصه"],"8":["مُراجَعَةٌ","مرور انواع و زمان فعل (جزوهٔ کلاس)"]},"12":{"1":["اَلدّينُ وَ التَّدَيُّنُ","حروف مشبهة بالفعل و لای نفی جنس"],"2":["مَكَّةُ الْمُكَرَّمَةُ وَ الْمَدينَةُ الْمُنَوَّرَةُ","حال"],"3":["اَلْكُتُبُ طَعامُ الْفِكْرِ","استثنا و حصر"],"4":["اَلْفَرَزْدَقُ","مفعول مطلق"]}},"server":"https://arabibazi.arabibazi.workers.dev/"};
 /* ---------- Locked links: reports sealed for the teacher, question packs signed by the teacher ----------
    Teacher keys never leave the teacher's device. The apps only carry the teacher's PUBLIC keys,
    so nobody else can read a report or make a question pack that students will accept. */
@@ -634,7 +667,7 @@ function clampReport(r){if(!r||r.t!=="r"||typeof r.id!=="string")return null;var
  var out={id:String(r.id).slice(0,40),n:String(r.n||"بی‌نام").slice(0,40),g:g,at:+r.at||0,ver:String(r.ver||"").slice(0,12),gr:{}};
  Object.keys(r.gr||{}).forEach(function(k){var x=r.gr[k],gg=+k;if([10,11,12].indexOf(gg)<0||!x)return;var ch={};Object.keys(x.ch||{}).forEach(function(c){var v=x.ch[c];if(Array.isArray(v)&&v.length===4)ch[+c]=v.map(function(z){return Math.max(0,Math.min(1e6,+z||0))})});
   out.gr[gg]={ch:ch,ans:+x.ans||0,ok:+x.ok||0,ses:+x.ses||0,best:+x.best||0,wr:+x.wr||0,last:Array.isArray(x.last)?x.last.slice(-10):[]}});
- out.xp=Math.max(0,Math.min(1e7,+r.xp||0));out.stk=Math.max(0,Math.min(9999,+r.stk||0));out.day=(Array.isArray(r.day)?r.day:[]).slice(-90).filter(function(d){return Array.isArray(d)&&d[0]>20200101&&d[0]<21000101}).map(function(d){return[+d[0],Math.max(0,Math.min(5000,+d[1]||0))]});return out}
+ out.nreq=typeof r.nreq==="string"?r.nreq.trim().replace(/\s+/g," ").slice(0,40):"";out.xp=Math.max(0,Math.min(1e7,+r.xp||0));out.stk=Math.max(0,Math.min(9999,+r.stk||0));out.day=(Array.isArray(r.day)?r.day:[]).slice(-90).filter(function(d){return Array.isArray(d)&&d[0]>20200101&&d[0]<21000101}).map(function(d){return[+d[0],Math.max(0,Math.min(5000,+d[1]||0))]});return out}
 function addReport(r){var s=STUD[r.id];if(!s)s=STUD[r.id]={id:r.id,list:[]};if(s.list.some(function(x){return x.at===r.at}))return false;s.list.push(r);s.list.sort(function(a,b){return a.at-b.at});s.last=s.list[s.list.length-1];return true}
 function loadReports(){STUD={};var all=rd(RK,[]);return Promise.all(all.map(function(x){return AB.open(x.c,KEYS.dh).then(clampReport).catch(function(){return null})})).then(function(rs){rs.forEach(function(r){if(r)addReport(r)});renderList()})}
 function codesIn(text){var out=[],re=/#r=([A-Za-z0-9_-]{60,})/g,m;while((m=re.exec(text)))out.push(m[1]);if(!out.length){String(text).split(/\s+/).forEach(function(t){if(/^[A-Za-z0-9_-]{120,}$/.test(t))out.push(t)})}return out}
@@ -645,14 +678,33 @@ function importCodes(codes){var all=rd(RK,[]),have=new Set(all.map(function(x){r
 function toastImport(r){var t=[];if(r.added)t.push("✓ "+fa(r.added)+" کارنامه اضافه شد: "+r.names.slice(0,5).join("، ")+(r.names.length>5?"…":""));if(r.dup)t.push(fa(r.dup)+" تکراری بود.");if(r.bad)t.push(fa(r.bad)+" باز نشد (مال این پنل نیست یا خراب است).");
  msg("impMsg",t.join(" ")||"لینکی پیدا نشد.",r.added>0);if(r.added&&!$("#s-dash").hidden)tab("rep")}
 function summary(s,g){var x=s.last.gr[g]||{ch:{}},m=0,tot=0;Object.keys(x.ch).forEach(function(c){m+=x.ch[c][0];tot+=x.ch[c][1]});return{acc:x.ans?Math.round(x.ok/x.ans*100):null,m:m,tot:tot,ses:x.ses||0,ans:x.ans||0,wr:x.wr||0}}
-function renderList(){renderClass();var box=$("#stList");if(!box)return;box.textContent="";var q=($("#q").value||"").trim(),list=Object.keys(STUD).map(function(k){return STUD[k]});
+/* ---------- names: a student's name is locked; a change, or a second phone with the same name, waits for the teacher ---------- */
+var NK="arabibazi-teacher:names";function ND(){var d=rd(NK,{});d.dec=d.dec||{};d.bl=d.bl||{};d.dupOk=d.dupOk||{};return d}
+function nm(s){var d=ND().dec[s.id];return d&&d.ok&&s.last.nreq===d.n?d.n:s.last.n}
+function studs(){var bl=ND().bl;return Object.keys(STUD).filter(function(k){return!bl[k]}).map(function(k){return STUD[k]})}
+function nh(n){return crypto.subtle.digest("SHA-256",new TextEncoder().encode("arabibazi-name:"+n)).then(function(b){return AB.b64u(b).slice(0,16)})}
+function renderReq(){var box=$("#nreq");if(!box)return;box.textContent="";var D=ND(),L=studs(),by={};
+ L.forEach(function(s){var r=s.last.nreq,d=D.dec[s.id];if(r&&r!==s.last.n&&!(d&&d.n===r)){var c=el("div","card nrq");c.appendChild(el("p",null,"«"+s.last.n+"» ("+GN[s.last.g]+") می‌خواهد نامش «"+r+"» شود."));
+  var row=el("div","row2"),ok=el("button","btn","تأیید"),no=el("button","btn ghost","رد");ok.dataset.act="nOk";no.dataset.act="nNo";ok.dataset.id=no.dataset.id=s.id;row.appendChild(ok);row.appendChild(no);c.appendChild(row);box.appendChild(c)}
+  var k=nm(s).trim()+"|"+s.last.g;(by[k]=by[k]||[]).push(s)});
+ Object.keys(by).forEach(function(k){var g=by[k];if(g.length<2||D.dupOk[k+"|"+g.map(function(s){return s.id}).sort().join(",")])return;var c=el("div","card nrq warn");c.appendChild(el("p",null,"⚠️ "+fa(g.length)+" دستگاه با نام «"+k.split("|")[0]+"». اگر گوشی تازهٔ همان دانش‌آموز است، «هر دو درست است» را بزنید؛ اگر کس دیگری است، آن دستگاه را کنار بگذارید."));
+  g.forEach(function(s){var r=el("div","row2 dv");r.appendChild(el("span",null,"دستگاه "+s.id.slice(0,4)+" · "+date(s.last.at)+" · "+fa(s.last.xp||0)+" XP"));var b=el("button","btn ghost","کنار بگذار");b.dataset.act="nBlock";b.dataset.id=s.id;r.appendChild(b);c.appendChild(r)});
+  var ok=el("button","btn wide","هر دو درست است");ok.dataset.act="nDupOk";ok.dataset.k=k+"|"+g.map(function(s){return s.id}).sort().join(",");c.appendChild(ok);box.appendChild(c)});
+ var nb=Object.keys(D.bl).length;if(nb){var u=el("button","lnk","↺ "+fa(nb)+" دستگاه کنار گذاشته شده؛ برگرداندن");u.dataset.act="nUnblock";box.appendChild(u)}}
+function nDecide(id,ok){var s=STUD[id];if(!s||!s.last.nreq)return;var D=ND();D.dec[id]={n:s.last.nreq,ok:ok,at:Date.now(),g:s.last.g};wr(NK,D);renderList();nPub(s.last.g,s)}
+// the answer goes to the student's own app: [hash of the phone, hash of the requested name] — no names in the published pack
+function nPub(g,s){var D=ND(),cut=Date.now()-90*864e5,ids=Object.keys(D.dec).filter(function(id){var d=D.dec[id];return d.g===g&&d.at>cut});
+ Promise.all(ids.map(function(id){var d=D.dec[id];return Promise.all([hid(id),nh(d.n)]).then(function(h){return[d.ok,h]})})).then(function(rs){
+  return AB.sign({v:1,t:"n",id:"N"+g,g:g,at:Date.now(),ok:rs.filter(function(x){return x[0]}).map(function(x){return x[1]}),no:rs.filter(function(x){return!x[0]}).map(function(x){return x[1]})},KEYS.sig)}).then(function(code){var box=$("#nOut");box.hidden=false;
+  linkOut(box,APP.site+"#p="+code,"names-"+g+".txt","تأیید نام "+GN[g],"✓ تصمیم شما ثبت شد. "+(SRV?"خودش به اپ «"+nm(s)+"» می‌رسد؛ ":"")+"اگر لازم شد، این لینک را برای خود دانش‌آموز بفرستید.");pushFeed(code,box)})}
+function renderList(){renderClass();renderReq();var box=$("#stList");if(!box)return;box.textContent="";var q=($("#q").value||"").trim(),list=studs();
  $$("#gf button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.g===GF)});
  if(!list.length){box.appendChild(el("p","empty card","هنوز کارنامه‌ای نرسیده. وقتی دانش‌آموزها از بخش «آمار» کارنامه بفرستند، اینجا به ترتیب پایه و اسم دیده می‌شوند."));return}
- var names={};list.forEach(function(s){var k=s.last.n.trim();names[k]=(names[k]||0)+1});
- [10,11,12].forEach(function(g){if(GF&&GF!==g)return;var L=list.filter(function(s){return s.last.g===g&&(!q||s.last.n.indexOf(q)>=0)}).sort(function(a,b){return a.last.n.localeCompare(b.last.n,"fa")});
+ var names={};list.forEach(function(s){var k=nm(s).trim();names[k]=(names[k]||0)+1});
+ [10,11,12].forEach(function(g){if(GF&&GF!==g)return;var L=list.filter(function(s){return s.last.g===g&&(!q||nm(s).indexOf(q)>=0)}).sort(function(a,b){return a.last.n.localeCompare(b.last.n,"fa")});
   if(!L.length)return;var h=el("h2",null,"پایهٔ "+GN[g]+" · "+fa(L.length)+" دانش‌آموز");box.appendChild(h);
   var acc=L.map(function(s){return summary(s,g).acc}).filter(function(a){return a!=null});if(acc.length)box.appendChild(el("p","note","میانگین درستی کلاس: "+fa(Math.round(acc.reduce(function(a,b){return a+b},0)/acc.length))+"٪"));
-  L.forEach(function(s){var sm=summary(s,g),b=el("button","card st");b.dataset.act="stu";b.dataset.id=s.id;var top=el("div","st-top");top.appendChild(el("b",null,s.last.n+(names[s.last.n.trim()]>1?" · "+s.id.slice(0,4):"")));
+  L.forEach(function(s){var sm=summary(s,g),b=el("button","card st");b.dataset.act="stu";b.dataset.id=s.id;var top=el("div","st-top");top.appendChild(el("b",null,nm(s)+(names[nm(s).trim()]>1?" · "+s.id.slice(0,4):"")));
    top.appendChild(el("span","pill",sm.acc==null?"–":fa(sm.acc)+"٪"));b.appendChild(top);var bar=el("span","bar"),f=el("span");f.style.width=(sm.tot?Math.round(sm.m/sm.tot*100):0)+"%";bar.appendChild(f);b.appendChild(bar);
    b.appendChild(el("small",null,"یادگرفته "+fa(sm.m)+" از "+fa(sm.tot)+" · "+fa(sm.ses)+" جلسه · آخرین کارنامه "+date(s.last.at)));box.appendChild(b)})})}
 var CH=APP.chapters;function chName(g,c){return(CH[g]||{})[c]||("فصل "+fa(c))}
@@ -669,7 +721,7 @@ function showStudent(id){var s=STUD[id];if(!s)return;var r=s.last,box=el("div","
   dialog("حذف کارنامه‌ها","همهٔ کارنامه‌های «"+r.n+"» از این پنل پاک شود؟",[{label:"بله، حذف",val:1,primary:true},{label:"انصراف",val:0}]).then(function(ok){if(!ok)return;
    var all=rd(RK,[]);Promise.all(all.map(function(x){return AB.open(x.c,KEYS.dh).then(function(z){return z&&z.id===id}).catch(function(){return false})})).then(function(m){wr(RK,all.filter(function(_,i){return!m[i]}));delete STUD[id];renderList()})})})}
 function csv(){var rows=[["پایه","نام","کد دستگاه","آخرین کارنامه","پاسخ‌ها","درصد درستی","یادگرفته","کل سؤال‌ها","جلسه‌ها"]],chs={};
- Object.keys(STUD).forEach(function(k){var s=STUD[k],g=s.last.g,sm=summary(s,g),x=s.last.gr[g]||{ch:{}},r=[GN[g],s.last.n,s.id.slice(0,6),date(s.last.at),sm.ans,sm.acc==null?"":sm.acc,sm.m,sm.tot,sm.ses];
+ studs().forEach(function(s){var g=s.last.g,sm=summary(s,g),x=s.last.gr[g]||{ch:{}},r=[GN[g],nm(s),s.id.slice(0,6),date(s.last.at),sm.ans,sm.acc==null?"":sm.acc,sm.m,sm.tot,sm.ses];
   Object.keys(x.ch).forEach(function(c){r.push(chName(g,c)+": "+x.ch[c][0]+"/"+x.ch[c][1])});rows.push(r)});
  var t="﻿"+rows.map(function(r){return r.map(function(v){v=String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")}).join("\n");
  download("karnameh-"+new Date().toISOString().slice(0,10)+".csv",t,"text/csv")}
@@ -723,7 +775,7 @@ addEventListener("visibilitychange",function(){if(!document.hidden&&KEYS&&!$("#s
 function shortName(n){var p=String(n||"").trim().split(/\s+/);return p.length<2?p[0]||"":p.slice(0,-1).join(" ")+" "+p[p.length-1].charAt(0)+"."}
 function hid(id){return crypto.subtle.digest("SHA-256",AB.te.encode("arabibazi:"+id)).then(function(b){return AB.b64u(b).slice(0,16)})}
 /* ---------- class progress by lesson ---------- */
-function renderClass(){var box=$("#cls");if(!box)return;box.textContent="";var list=Object.keys(STUD).map(function(k){return STUD[k]});if(!list.length)return;
+function renderClass(){var box=$("#cls");if(!box)return;box.textContent="";var list=studs();if(!list.length)return;
  [10,11,12].forEach(function(g){if(GF&&GF!==g)return;var L=list.filter(function(s){return s.last.g===g&&s.last.gr[g]});if(!L.length)return;var c=el("div","card tbox cls");c.appendChild(el("b","","📊 پیشرفت کلاس به تفکیک درس · "+GN[g]+" ("+fa(L.length)+" نفر)"));
   Object.keys(CH[g]||{}).map(Number).filter(function(x){return x!==90}).forEach(function(ch){var sum=0,n=0,act=0;L.forEach(function(s){var v=s.last.gr[g].ch[ch];if(!v||!v[1])return;sum+=v[0]/v[1];n++;if(v[2]+v[3]>0)act++});
    var pc=n?Math.round(sum/n*100):0,r=el("div","cr");r.appendChild(el("span","",chName(g,ch)));r.appendChild(el("span","n","میانگین "+fa(pc)+"٪، تمرین‌کرده: "+fa(act)+" نفر"));var b=el("span","cb"),i=el("i");i.style.width=pc+"%";b.appendChild(i);r.appendChild(b);c.appendChild(r)});box.appendChild(c)})}
@@ -731,8 +783,8 @@ function renderClass(){var box=$("#cls");if(!box)return;box.textContent="";var l
 var LG=10,TS=10;
 function dk(ms){var d=new Date(ms);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()}
 function lgRange(){var v=$("#lgS").value,s=v?new Date(v+"T00:00:00").getTime():Date.now()-13*864e5;return[s,s+14*864e5]}
-function lgRows(){var r=lgRange(),a=dk(r[0]),b=dk(r[1]-1);return Object.keys(STUD).map(function(k){return STUD[k]}).filter(function(s){return s.last.g===LG}).map(function(s){var xp=0;
-  (s.last.day||[]).forEach(function(d){if(d[0]>=a&&d[0]<=b)xp+=d[1]});return[s.last.n,xp,s.id]}).sort(function(x,y){return y[1]-x[1]||x[0].localeCompare(y[0],"fa")})}
+function lgRows(){var r=lgRange(),a=dk(r[0]),b=dk(r[1]-1);return studs().filter(function(s){return s.last.g===LG}).map(function(s){var xp=0;
+  (s.last.day||[]).forEach(function(d){if(d[0]>=a&&d[0]<=b)xp+=d[1]});return[nm(s),xp,s.id]}).sort(function(x,y){return y[1]-x[1]||x[0].localeCompare(y[0],"fa")})}
 function renderLg(){$$("#lgG button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.g===LG)});if(!$("#lgS").value){var d=new Date(Date.now()-13*864e5);$("#lgS").value=d.toISOString().slice(0,10)}
  var box=$("#lgT"),rows=lgRows(),r=lgRange();box.textContent="";box.appendChild(el("p","note","از "+date(r[0])+" تا "+date(r[1]-864e5)+(Date.now()>=r[1]?" · فصل تمام شده":" · "+fa(Math.ceil((r[1]-Date.now())/864e5))+" روز مانده")+" · در جدولی که منتشر می‌شود، از نام خانوادگی فقط حرف اول می‌آید."));
  if(!rows.length){box.appendChild(el("p","note","هنوز کارنامه‌ای از این پایه نرسیده."));return}
@@ -760,7 +812,8 @@ document.addEventListener("click",function(ev){var b=ev.target.closest("[data-ac
  case"lock":lockScreen();break;
  case"tab":tab(b.dataset.v);break;
  case"gf":GF=+b.dataset.g;renderList();break;
- case"pull":fetchReports(false);break;
+ case"pull":fetchReports(false);break;case"nOk":nDecide(b.dataset.id,true);break;case"nNo":nDecide(b.dataset.id,false);break;
+  case"nBlock":var D1=ND();D1.bl[b.dataset.id]=1;wr(NK,D1);renderList();break;case"nUnblock":var D2=ND();D2.bl={};wr(NK,D2);renderList();break;case"nDupOk":var D3=ND();D3.dupOk[b.dataset.k]=1;wr(NK,D3);renderList();break;
  case"lgG":LG=+b.dataset.g;renderLg();break;case"lgPub":lgPub();break;case"tsG":TS=+b.dataset.g;renderTs();break;case"tsPub":tsPub();break;
  case"stu":showStudent(b.dataset.id);break;
  case"import":var cs=codesIn($("#imp").value);if(!cs.length){msg("impMsg","لینک کارنامه‌ای پیدا نشد.");break}importCodes(cs).then(function(r){$("#imp").value="";toastImport(r)});break;

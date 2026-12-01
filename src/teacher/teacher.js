@@ -68,7 +68,7 @@ function clampReport(r){if(!r||r.t!=="r"||typeof r.id!=="string")return null;var
  var out={id:String(r.id).slice(0,40),n:String(r.n||"بی‌نام").slice(0,40),g:g,at:+r.at||0,ver:String(r.ver||"").slice(0,12),gr:{}};
  Object.keys(r.gr||{}).forEach(function(k){var x=r.gr[k],gg=+k;if([10,11,12].indexOf(gg)<0||!x)return;var ch={};Object.keys(x.ch||{}).forEach(function(c){var v=x.ch[c];if(Array.isArray(v)&&v.length===4)ch[+c]=v.map(function(z){return Math.max(0,Math.min(1e6,+z||0))})});
   out.gr[gg]={ch:ch,ans:+x.ans||0,ok:+x.ok||0,ses:+x.ses||0,best:+x.best||0,wr:+x.wr||0,last:Array.isArray(x.last)?x.last.slice(-10):[]}});
- out.xp=Math.max(0,Math.min(1e7,+r.xp||0));out.stk=Math.max(0,Math.min(9999,+r.stk||0));out.day=(Array.isArray(r.day)?r.day:[]).slice(-90).filter(function(d){return Array.isArray(d)&&d[0]>20200101&&d[0]<21000101}).map(function(d){return[+d[0],Math.max(0,Math.min(5000,+d[1]||0))]});return out}
+ out.nreq=typeof r.nreq==="string"?r.nreq.trim().replace(/\s+/g," ").slice(0,40):"";out.xp=Math.max(0,Math.min(1e7,+r.xp||0));out.stk=Math.max(0,Math.min(9999,+r.stk||0));out.day=(Array.isArray(r.day)?r.day:[]).slice(-90).filter(function(d){return Array.isArray(d)&&d[0]>20200101&&d[0]<21000101}).map(function(d){return[+d[0],Math.max(0,Math.min(5000,+d[1]||0))]});return out}
 function addReport(r){var s=STUD[r.id];if(!s)s=STUD[r.id]={id:r.id,list:[]};if(s.list.some(function(x){return x.at===r.at}))return false;s.list.push(r);s.list.sort(function(a,b){return a.at-b.at});s.last=s.list[s.list.length-1];return true}
 function loadReports(){STUD={};var all=rd(RK,[]);return Promise.all(all.map(function(x){return AB.open(x.c,KEYS.dh).then(clampReport).catch(function(){return null})})).then(function(rs){rs.forEach(function(r){if(r)addReport(r)});renderList()})}
 function codesIn(text){var out=[],re=/#r=([A-Za-z0-9_-]{60,})/g,m;while((m=re.exec(text)))out.push(m[1]);if(!out.length){String(text).split(/\s+/).forEach(function(t){if(/^[A-Za-z0-9_-]{120,}$/.test(t))out.push(t)})}return out}
@@ -79,14 +79,33 @@ function importCodes(codes){var all=rd(RK,[]),have=new Set(all.map(function(x){r
 function toastImport(r){var t=[];if(r.added)t.push("✓ "+fa(r.added)+" کارنامه اضافه شد: "+r.names.slice(0,5).join("، ")+(r.names.length>5?"…":""));if(r.dup)t.push(fa(r.dup)+" تکراری بود.");if(r.bad)t.push(fa(r.bad)+" باز نشد (مال این پنل نیست یا خراب است).");
  msg("impMsg",t.join(" ")||"لینکی پیدا نشد.",r.added>0);if(r.added&&!$("#s-dash").hidden)tab("rep")}
 function summary(s,g){var x=s.last.gr[g]||{ch:{}},m=0,tot=0;Object.keys(x.ch).forEach(function(c){m+=x.ch[c][0];tot+=x.ch[c][1]});return{acc:x.ans?Math.round(x.ok/x.ans*100):null,m:m,tot:tot,ses:x.ses||0,ans:x.ans||0,wr:x.wr||0}}
-function renderList(){renderClass();var box=$("#stList");if(!box)return;box.textContent="";var q=($("#q").value||"").trim(),list=Object.keys(STUD).map(function(k){return STUD[k]});
+/* ---------- names: a student's name is locked; a change, or a second phone with the same name, waits for the teacher ---------- */
+var NK="arabibazi-teacher:names";function ND(){var d=rd(NK,{});d.dec=d.dec||{};d.bl=d.bl||{};d.dupOk=d.dupOk||{};return d}
+function nm(s){var d=ND().dec[s.id];return d&&d.ok&&s.last.nreq===d.n?d.n:s.last.n}
+function studs(){var bl=ND().bl;return Object.keys(STUD).filter(function(k){return!bl[k]}).map(function(k){return STUD[k]})}
+function nh(n){return crypto.subtle.digest("SHA-256",new TextEncoder().encode("arabibazi-name:"+n)).then(function(b){return AB.b64u(b).slice(0,16)})}
+function renderReq(){var box=$("#nreq");if(!box)return;box.textContent="";var D=ND(),L=studs(),by={};
+ L.forEach(function(s){var r=s.last.nreq,d=D.dec[s.id];if(r&&r!==s.last.n&&!(d&&d.n===r)){var c=el("div","card nrq");c.appendChild(el("p",null,"«"+s.last.n+"» ("+GN[s.last.g]+") می‌خواهد نامش «"+r+"» شود."));
+  var row=el("div","row2"),ok=el("button","btn","تأیید"),no=el("button","btn ghost","رد");ok.dataset.act="nOk";no.dataset.act="nNo";ok.dataset.id=no.dataset.id=s.id;row.appendChild(ok);row.appendChild(no);c.appendChild(row);box.appendChild(c)}
+  var k=nm(s).trim()+"|"+s.last.g;(by[k]=by[k]||[]).push(s)});
+ Object.keys(by).forEach(function(k){var g=by[k];if(g.length<2||D.dupOk[k+"|"+g.map(function(s){return s.id}).sort().join(",")])return;var c=el("div","card nrq warn");c.appendChild(el("p",null,"⚠️ "+fa(g.length)+" دستگاه با نام «"+k.split("|")[0]+"». اگر گوشی تازهٔ همان دانش‌آموز است، «هر دو درست است» را بزنید؛ اگر کس دیگری است، آن دستگاه را کنار بگذارید."));
+  g.forEach(function(s){var r=el("div","row2 dv");r.appendChild(el("span",null,"دستگاه "+s.id.slice(0,4)+" · "+date(s.last.at)+" · "+fa(s.last.xp||0)+" XP"));var b=el("button","btn ghost","کنار بگذار");b.dataset.act="nBlock";b.dataset.id=s.id;r.appendChild(b);c.appendChild(r)});
+  var ok=el("button","btn wide","هر دو درست است");ok.dataset.act="nDupOk";ok.dataset.k=k+"|"+g.map(function(s){return s.id}).sort().join(",");c.appendChild(ok);box.appendChild(c)});
+ var nb=Object.keys(D.bl).length;if(nb){var u=el("button","lnk","↺ "+fa(nb)+" دستگاه کنار گذاشته شده؛ برگرداندن");u.dataset.act="nUnblock";box.appendChild(u)}}
+function nDecide(id,ok){var s=STUD[id];if(!s||!s.last.nreq)return;var D=ND();D.dec[id]={n:s.last.nreq,ok:ok,at:Date.now(),g:s.last.g};wr(NK,D);renderList();nPub(s.last.g,s)}
+// the answer goes to the student's own app: [hash of the phone, hash of the requested name] — no names in the published pack
+function nPub(g,s){var D=ND(),cut=Date.now()-90*864e5,ids=Object.keys(D.dec).filter(function(id){var d=D.dec[id];return d.g===g&&d.at>cut});
+ Promise.all(ids.map(function(id){var d=D.dec[id];return Promise.all([hid(id),nh(d.n)]).then(function(h){return[d.ok,h]})})).then(function(rs){
+  return AB.sign({v:1,t:"n",id:"N"+g,g:g,at:Date.now(),ok:rs.filter(function(x){return x[0]}).map(function(x){return x[1]}),no:rs.filter(function(x){return!x[0]}).map(function(x){return x[1]})},KEYS.sig)}).then(function(code){var box=$("#nOut");box.hidden=false;
+  linkOut(box,APP.site+"#p="+code,"names-"+g+".txt","تأیید نام "+GN[g],"✓ تصمیم شما ثبت شد. "+(SRV?"خودش به اپ «"+nm(s)+"» می‌رسد؛ ":"")+"اگر لازم شد، این لینک را برای خود دانش‌آموز بفرستید.");pushFeed(code,box)})}
+function renderList(){renderClass();renderReq();var box=$("#stList");if(!box)return;box.textContent="";var q=($("#q").value||"").trim(),list=studs();
  $$("#gf button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.g===GF)});
  if(!list.length){box.appendChild(el("p","empty card","هنوز کارنامه‌ای نرسیده. وقتی دانش‌آموزها از بخش «آمار» کارنامه بفرستند، اینجا به ترتیب پایه و اسم دیده می‌شوند."));return}
- var names={};list.forEach(function(s){var k=s.last.n.trim();names[k]=(names[k]||0)+1});
- [10,11,12].forEach(function(g){if(GF&&GF!==g)return;var L=list.filter(function(s){return s.last.g===g&&(!q||s.last.n.indexOf(q)>=0)}).sort(function(a,b){return a.last.n.localeCompare(b.last.n,"fa")});
+ var names={};list.forEach(function(s){var k=nm(s).trim();names[k]=(names[k]||0)+1});
+ [10,11,12].forEach(function(g){if(GF&&GF!==g)return;var L=list.filter(function(s){return s.last.g===g&&(!q||nm(s).indexOf(q)>=0)}).sort(function(a,b){return a.last.n.localeCompare(b.last.n,"fa")});
   if(!L.length)return;var h=el("h2",null,"پایهٔ "+GN[g]+" · "+fa(L.length)+" دانش‌آموز");box.appendChild(h);
   var acc=L.map(function(s){return summary(s,g).acc}).filter(function(a){return a!=null});if(acc.length)box.appendChild(el("p","note","میانگین درستی کلاس: "+fa(Math.round(acc.reduce(function(a,b){return a+b},0)/acc.length))+"٪"));
-  L.forEach(function(s){var sm=summary(s,g),b=el("button","card st");b.dataset.act="stu";b.dataset.id=s.id;var top=el("div","st-top");top.appendChild(el("b",null,s.last.n+(names[s.last.n.trim()]>1?" · "+s.id.slice(0,4):"")));
+  L.forEach(function(s){var sm=summary(s,g),b=el("button","card st");b.dataset.act="stu";b.dataset.id=s.id;var top=el("div","st-top");top.appendChild(el("b",null,nm(s)+(names[nm(s).trim()]>1?" · "+s.id.slice(0,4):"")));
    top.appendChild(el("span","pill",sm.acc==null?"–":fa(sm.acc)+"٪"));b.appendChild(top);var bar=el("span","bar"),f=el("span");f.style.width=(sm.tot?Math.round(sm.m/sm.tot*100):0)+"%";bar.appendChild(f);b.appendChild(bar);
    b.appendChild(el("small",null,"یادگرفته "+fa(sm.m)+" از "+fa(sm.tot)+" · "+fa(sm.ses)+" جلسه · آخرین کارنامه "+date(s.last.at)));box.appendChild(b)})})}
 var CH=APP.chapters;function chName(g,c){return(CH[g]||{})[c]||("فصل "+fa(c))}
@@ -103,7 +122,7 @@ function showStudent(id){var s=STUD[id];if(!s)return;var r=s.last,box=el("div","
   dialog("حذف کارنامه‌ها","همهٔ کارنامه‌های «"+r.n+"» از این پنل پاک شود؟",[{label:"بله، حذف",val:1,primary:true},{label:"انصراف",val:0}]).then(function(ok){if(!ok)return;
    var all=rd(RK,[]);Promise.all(all.map(function(x){return AB.open(x.c,KEYS.dh).then(function(z){return z&&z.id===id}).catch(function(){return false})})).then(function(m){wr(RK,all.filter(function(_,i){return!m[i]}));delete STUD[id];renderList()})})})}
 function csv(){var rows=[["پایه","نام","کد دستگاه","آخرین کارنامه","پاسخ‌ها","درصد درستی","یادگرفته","کل سؤال‌ها","جلسه‌ها"]],chs={};
- Object.keys(STUD).forEach(function(k){var s=STUD[k],g=s.last.g,sm=summary(s,g),x=s.last.gr[g]||{ch:{}},r=[GN[g],s.last.n,s.id.slice(0,6),date(s.last.at),sm.ans,sm.acc==null?"":sm.acc,sm.m,sm.tot,sm.ses];
+ studs().forEach(function(s){var g=s.last.g,sm=summary(s,g),x=s.last.gr[g]||{ch:{}},r=[GN[g],nm(s),s.id.slice(0,6),date(s.last.at),sm.ans,sm.acc==null?"":sm.acc,sm.m,sm.tot,sm.ses];
   Object.keys(x.ch).forEach(function(c){r.push(chName(g,c)+": "+x.ch[c][0]+"/"+x.ch[c][1])});rows.push(r)});
  var t="﻿"+rows.map(function(r){return r.map(function(v){v=String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")}).join("\n");
  download("karnameh-"+new Date().toISOString().slice(0,10)+".csv",t,"text/csv")}
@@ -157,7 +176,7 @@ addEventListener("visibilitychange",function(){if(!document.hidden&&KEYS&&!$("#s
 function shortName(n){var p=String(n||"").trim().split(/\s+/);return p.length<2?p[0]||"":p.slice(0,-1).join(" ")+" "+p[p.length-1].charAt(0)+"."}
 function hid(id){return crypto.subtle.digest("SHA-256",AB.te.encode("arabibazi:"+id)).then(function(b){return AB.b64u(b).slice(0,16)})}
 /* ---------- class progress by lesson ---------- */
-function renderClass(){var box=$("#cls");if(!box)return;box.textContent="";var list=Object.keys(STUD).map(function(k){return STUD[k]});if(!list.length)return;
+function renderClass(){var box=$("#cls");if(!box)return;box.textContent="";var list=studs();if(!list.length)return;
  [10,11,12].forEach(function(g){if(GF&&GF!==g)return;var L=list.filter(function(s){return s.last.g===g&&s.last.gr[g]});if(!L.length)return;var c=el("div","card tbox cls");c.appendChild(el("b","","📊 پیشرفت کلاس به تفکیک درس · "+GN[g]+" ("+fa(L.length)+" نفر)"));
   Object.keys(CH[g]||{}).map(Number).filter(function(x){return x!==90}).forEach(function(ch){var sum=0,n=0,act=0;L.forEach(function(s){var v=s.last.gr[g].ch[ch];if(!v||!v[1])return;sum+=v[0]/v[1];n++;if(v[2]+v[3]>0)act++});
    var pc=n?Math.round(sum/n*100):0,r=el("div","cr");r.appendChild(el("span","",chName(g,ch)));r.appendChild(el("span","n","میانگین "+fa(pc)+"٪، تمرین‌کرده: "+fa(act)+" نفر"));var b=el("span","cb"),i=el("i");i.style.width=pc+"%";b.appendChild(i);r.appendChild(b);c.appendChild(r)});box.appendChild(c)})}
@@ -165,8 +184,8 @@ function renderClass(){var box=$("#cls");if(!box)return;box.textContent="";var l
 var LG=10,TS=10;
 function dk(ms){var d=new Date(ms);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()}
 function lgRange(){var v=$("#lgS").value,s=v?new Date(v+"T00:00:00").getTime():Date.now()-13*864e5;return[s,s+14*864e5]}
-function lgRows(){var r=lgRange(),a=dk(r[0]),b=dk(r[1]-1);return Object.keys(STUD).map(function(k){return STUD[k]}).filter(function(s){return s.last.g===LG}).map(function(s){var xp=0;
-  (s.last.day||[]).forEach(function(d){if(d[0]>=a&&d[0]<=b)xp+=d[1]});return[s.last.n,xp,s.id]}).sort(function(x,y){return y[1]-x[1]||x[0].localeCompare(y[0],"fa")})}
+function lgRows(){var r=lgRange(),a=dk(r[0]),b=dk(r[1]-1);return studs().filter(function(s){return s.last.g===LG}).map(function(s){var xp=0;
+  (s.last.day||[]).forEach(function(d){if(d[0]>=a&&d[0]<=b)xp+=d[1]});return[nm(s),xp,s.id]}).sort(function(x,y){return y[1]-x[1]||x[0].localeCompare(y[0],"fa")})}
 function renderLg(){$$("#lgG button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.g===LG)});if(!$("#lgS").value){var d=new Date(Date.now()-13*864e5);$("#lgS").value=d.toISOString().slice(0,10)}
  var box=$("#lgT"),rows=lgRows(),r=lgRange();box.textContent="";box.appendChild(el("p","note","از "+date(r[0])+" تا "+date(r[1]-864e5)+(Date.now()>=r[1]?" · فصل تمام شده":" · "+fa(Math.ceil((r[1]-Date.now())/864e5))+" روز مانده")+" · در جدولی که منتشر می‌شود، از نام خانوادگی فقط حرف اول می‌آید."));
  if(!rows.length){box.appendChild(el("p","note","هنوز کارنامه‌ای از این پایه نرسیده."));return}
@@ -194,7 +213,8 @@ document.addEventListener("click",function(ev){var b=ev.target.closest("[data-ac
  case"lock":lockScreen();break;
  case"tab":tab(b.dataset.v);break;
  case"gf":GF=+b.dataset.g;renderList();break;
- case"pull":fetchReports(false);break;
+ case"pull":fetchReports(false);break;case"nOk":nDecide(b.dataset.id,true);break;case"nNo":nDecide(b.dataset.id,false);break;
+  case"nBlock":var D1=ND();D1.bl[b.dataset.id]=1;wr(NK,D1);renderList();break;case"nUnblock":var D2=ND();D2.bl={};wr(NK,D2);renderList();break;case"nDupOk":var D3=ND();D3.dupOk[b.dataset.k]=1;wr(NK,D3);renderList();break;
  case"lgG":LG=+b.dataset.g;renderLg();break;case"lgPub":lgPub();break;case"tsG":TS=+b.dataset.g;renderTs();break;case"tsPub":tsPub();break;
  case"stu":showStudent(b.dataset.id);break;
  case"import":var cs=codesIn($("#imp").value);if(!cs.length){msg("impMsg","لینک کارنامه‌ای پیدا نشد.");break}importCodes(cs).then(function(r){$("#imp").value="";toastImport(r)});break;

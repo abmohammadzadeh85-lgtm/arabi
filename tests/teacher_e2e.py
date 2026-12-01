@@ -31,7 +31,7 @@ with sync_playwright() as p:
     F=ctx(b);fp=F.new_page();fake_code,_=setup_teacher(fp,"Someone-Else-99!")
     # build the student app locked to the real teacher
     open("src/teacher.json","w").write(json.dumps({"code":code}))
-    subprocess.run(["node","build.mjs"],check=True,capture_output=True);subprocess.run("rm -rf /tmp/site && cp -r dist/pwa /tmp/site",shell=True,check=True)
+    subprocess.run(["node","build.mjs"],check=True,capture_output=True,env={**os.environ,"MAILBOX":"off"});subprocess.run("rm -rf /tmp/site && cp -r dist/pwa /tmp/site",shell=True,check=True)
     # student
     St=ctx(b);sp=St.new_page();sp.on("pageerror",lambda e:errs.append("S:"+str(e)));sp.on("console",csp("S"))
     sp.goto(URL);sp.wait_for_selector('[data-act="pickGrade"]')

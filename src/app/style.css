@@ -367,3 +367,35 @@ label.btn{cursor:pointer}
 .warn{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--bad) 16%,transparent);border:1px solid color-mix(in srgb,var(--bad) 45%,transparent);font-weight:700}
 .toast{position:fixed;inset-inline:0;margin-inline:auto;width:max-content;max-width:86%;bottom:calc(env(safe-area-inset-bottom) + 90px);z-index:60;padding:10px 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:800;box-shadow:0 10px 30px -10px #000}
 .fx .toast{animation:pop .3s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{transform:scale(.6);opacity:0}}
+/* ---------- v2.1: verb blitz, football duel, farm loss, league zones, badges ---------- */
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.game{display:grid;align-content:start;gap:3px;padding:14px;text-align:start;color:var(--ink);border-radius:var(--radius)}
+.game .gi{font-size:24px;line-height:1}.game b{font-size:15px}.game small{color:var(--dim);font-size:12px;line-height:1.5}
+.game.gb{box-shadow:inset 0 0 0 1px #06B6D4,0 10px 30px -18px #06B6D4}.game.gf{box-shadow:inset 0 0 0 1px #F59E0B,0 10px 30px -18px #F59E0B}
+.bbar{display:none;height:6px;border-radius:6px;background:rgba(127,127,127,.18);overflow:hidden;margin:-4px 0 10px}
+.bbar i{display:block;height:100%;background:linear-gradient(90deg,#06B6D4,#7C3AED);transform-origin:left}[dir=rtl] .bbar i{transform-origin:right}
+#play.bz .bbar{display:block}#play.bz .pbot,#play.bz .qtip{display:none}#play.bz .timer{color:#06B6D4;font-weight:800}
+.an.dead{filter:grayscale(1);opacity:.85}
+.lgr{grid-template-columns:34px 1fr auto auto}.lgr.up{border-inline-start:3px solid #34D399}.lgr.dn{border-inline-start:3px solid #FB7185}
+.lgr .mv{font-style:normal;font-size:11px;font-weight:800}.mv.u{color:#34D399}.mv.d{color:#FB7185}
+.lgz{display:block;margin-top:8px}.live{margin:8px 0 0;font-size:13px;color:var(--sage);font-weight:700}
+.delta{margin:6px 0 0;font-weight:800;font-size:13px}.delta.u{color:#34D399}.delta.d{color:#FB7185}
+.bdg{margin-top:12px;padding:14px}.bdr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.bd{display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:14px;background:rgba(127,127,127,.1);opacity:.4;filter:grayscale(1)}
+.bd.on{opacity:1;filter:none;box-shadow:0 0 0 1px var(--gold)}.bd i{font-style:normal;font-size:22px}.bd small{font-size:10.5px;color:var(--dim);text-align:center;min-height:13px}
+#duel{padding-bottom:calc(env(safe-area-inset-bottom) + 16px)}.dsc{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.dbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dside{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:99px;background:rgba(127,127,127,.12);border:1px solid transparent;font-size:14px}
+.dside .en{font-weight:800;font-variant-numeric:tabular-nums}#dS0 b{color:#38BDF8}#dS1 b{color:#F59E0B}
+.dside.on{border-color:var(--gold);box-shadow:0 0 18px -6px var(--gold)}.dside.atk b::after{content:" ⚽";font-size:12px}
+.pitchw{padding:6px;margin:10px 0 6px;border-radius:var(--radius)}#dPitch{display:block;margin:auto;height:min(50vh,540px);width:auto;max-width:100%}
+#dPitch .pf{fill:#0F3D2E}#dPitch .ps{fill:#124A37}#dPitch .pl{fill:none;stroke:rgba(255,255,255,.5);stroke-width:.5}#dPitch .gl{fill:#fff}
+.pp circle{stroke:rgba(0,0,0,.35);stroke-width:.5}.pp.t0 circle{fill:#38BDF8}.pp.t1 circle{fill:#F59E0B}
+.pp text{font:900 3px var(--font);fill:#0D0E15;text-anchor:middle;pointer-events:none}.pp text.cs{font-size:3.6px;fill:#FDE68A;stroke:#0D0E15;stroke-width:.7px;paint-order:stroke}
+.pp.car circle{stroke:#fff;stroke-width:1}.pp.tg{cursor:pointer}.pp.tg circle{stroke:#FDE68A;stroke-width:.8;stroke-dasharray:1.2 .8}.pp.tg.no{opacity:.5}
+.pp.mk circle{stroke:#FB7185;stroke-width:1.1}.pp.pr circle{stroke:#fff;stroke-width:.7;stroke-dasharray:.8 .8}
+#dBall circle{fill:#fff;stroke:#111;stroke-width:.4}.fx .pp,.fx #dBall{transition:transform .4s cubic-bezier(.3,.7,.3,1)}
+.dmsg{text-align:center;font-size:14px;margin:4px 0 8px;min-height:21px}.dacts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.dacts .btn{padding:10px 13px;font-size:14px;min-height:44px}.dlog{text-align:center;color:var(--dim);font-size:12.5px;margin:10px 0 0;min-height:18px}
+.drq{position:fixed;inset-inline:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:40;padding:14px;max-height:82vh;overflow:auto;max-width:620px;margin:auto}
+.drq .prompt{margin:6px 0}.drq .stem{font-size:20px;margin:4px 0 10px}.drq .opts{display:grid;gap:8px}

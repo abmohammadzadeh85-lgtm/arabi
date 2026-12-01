@@ -15,7 +15,7 @@ with sync_playwright() as p:
     tp.fill("#p1","Arabi-Test-2026!");tp.fill("#p2","Arabi-Test-2026!");tp.click('[data-act="create"]');tp.wait_for_selector("#s-backup:not([hidden])",timeout=20000);tp.screenshot(path="/tmp/t2_backup.png")
     tp.check("#bkOk");tp.click('[data-act="bkNext"]');tp.wait_for_selector("#s-code:not([hidden])");tp.screenshot(path="/tmp/t3_code.png");code=tp.inner_text("#tcode")
     tp.click('[data-act="codeNext"]');tp.wait_for_selector("#s-dash:not([hidden])")
-    open("src/teacher.json","w").write(json.dumps({"code":code}));subprocess.run(["node","build.mjs"],check=True,capture_output=True);subprocess.run("rm -rf /tmp/site && cp -r dist/pwa /tmp/site",shell=True,check=True)
+    open("src/teacher.json","w").write(json.dumps({"code":code}));subprocess.run(["node","build.mjs"],check=True,capture_output=True,env={**os.environ,"MAILBOX":"off"});subprocess.run("rm -rf /tmp/site && cp -r dist/pwa /tmp/site",shell=True,check=True)
     links=[]
     for name,g,good in (("زهرا احمدی",11,.8),("علی رضایی",11,.5),("مریم کریمی",12,.9),("حسین مرادی",10,.6)):
         S=ctx(b,SEEN(name));sp=S.new_page();sp.goto(URL);sp.click(f'[data-act="pickGrade"][data-g="{g}"]');sp.wait_for_selector("#lrow .lcard")

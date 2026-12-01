@@ -10,6 +10,8 @@ node tests/leak.cjs                 # 1000 sessions × 3 modes × 3 grades (+ te
 python3 tests/browser.py            # needs dist/pwa served at http://localhost:8765/
 python3 tests/teacher_e2e.py        # teacher panel ↔ student app, end to end (uses a throw-away teacher key)
 python3 tests/back_test.py          # back button / back swipe closes the top layer
+MAILBOX=off node build.mjs          # build for tests: never talks to the real mailbox
+python3 tests/v21_test.py           # verb blitz, football duel, farm loss, league zones, badges, name lock
 node tests/worker_unit.mjs          # the mailbox Worker against an in-memory KV
 python3 tests/mailbox_e2e.py        # mailbox in a real browser, Worker run locally (WRANGLER=…/wrangler)
 bash tests/mailbox_ci_test.sh       # server/turn-on.sh end to end with a stand-in Cloudflare API, git remote and gh

@@ -5,6 +5,7 @@ import json,os,subprocess,time,atexit,shutil,signal,urllib.request
 from playwright.sync_api import sync_playwright
 URL="http://localhost:8765/";SRV="http://localhost:8787/";WR=os.environ.get("WRANGLER","/tmp/wr4/node_modules/.bin/wrangler");R={};DEV=[None]
 _REAL=open("src/teacher.json").read() if os.path.exists("src/teacher.json") else None
+_SRV=open("src/server.json").read() if os.path.exists("src/server.json") else None
 def stop():
     if DEV[0]:
         try: os.killpg(DEV[0].pid,signal.SIGTERM)
@@ -13,7 +14,8 @@ def stop():
 def restore():
     if _REAL: open("src/teacher.json","w").write(_REAL)
     elif os.path.exists("src/teacher.json"): os.remove("src/teacher.json")
-    if os.path.exists("src/server.json"): os.remove("src/server.json")
+    if _SRV: open("src/server.json","w").write(_SRV)
+    elif os.path.exists("src/server.json"): os.remove("src/server.json")
     stop()
 atexit.register(restore)
 def build():
@@ -76,6 +78,21 @@ with sync_playwright() as p:
     sp.goto(URL);sp.wait_for_timeout(6000)
     R["next_open_asks_only_for_newer"]=fr[-1].json()["items"]==[] and "since=0" not in fr[-1].url
     R["sealed_report_size_chars"]=max(len(x["c"]) for x in get("r")["items"])
+    # name lock: the student asks for a new name; the teacher approves; the student's app picks it up by itself
+    sp.click('[data-act="settings"]');sp.wait_for_selector("#sheet:not([hidden])");sp.fill("#nmEdit","سارا احمدی");sp.click('[data-act="saveName"]');sp.wait_for_timeout(300)
+    R["name_waits_for_teacher"]=sp.evaluate("__app.S.name")=="سارا مرادی";sp.click('[data-act="closeSheet"]')
+    sp.click('.dock [data-v="me"]');sp.click('#v-me [data-act="sendReport"]');sp.wait_for_timeout(2500)
+    tp.click('[data-act="tab"][data-v="rep"]');tp.click('[data-act="pull"]');tp.wait_for_timeout(2500)
+    R["teacher_sees_name_request"]="سارا احمدی" in tp.inner_text("#nreq")
+    tp.click('#nreq [data-act="nOk"]');tp.wait_for_selector("#nOut .msg.ok",timeout=15000);R["approval_sent"]=True
+    R["teacher_list_shows_new_name"]="سارا احمدی" in tp.inner_text("#stList")
+    R["feed_has_no_names"]="سارا" not in json.dumps(get("f?g=11")["items"],ensure_ascii=False)
+    sp.evaluate("__app.S.feedAt=0");sp.goto(URL);sp.wait_for_timeout(6000);R["student_name_approved"]=sp.evaluate("__app.S.name")=="سارا احمدی" and not sp.evaluate("__app.S.nameReq")
+    # a second phone with the same name: the teacher is warned and can set it aside
+    S2=b.new_context(viewport={"width":390,"height":844});S2.add_init_script(SEEN("سارا احمدی"));s2=S2.new_page();s2.on("pageerror",lambda e:errs.append("S2:"+str(e)))
+    s2.goto(URL);s2.wait_for_selector("#lrow .lcard",timeout=15000);s2.wait_for_selector("#intro",state="hidden",timeout=8000);s2.click('.dock [data-v="me"]');s2.click('#v-me [data-act="sendReport"]');s2.wait_for_timeout(2500)
+    tp.click('[data-act="pull"]');tp.wait_for_timeout(2500);R["teacher_warned_same_name"]="۲ دستگاه" in tp.inner_text("#nreq")
+    tp.click('#nreq [data-act="nBlock"] >> nth=1');tp.wait_for_timeout(500);R["set_aside_leaves_one"]=tp.locator("#stList .st").count()==1 and "کنار گذاشته" in tp.inner_text("#nreq")
     R["errors"]=errs;b.close()
 print(json.dumps(R,ensure_ascii=False,indent=1))
 bad=[k for k,v in R.items() if v is False or (k=="errors" and v)]

@@ -11,7 +11,7 @@ const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{...H,"conte
 const ub64=s=>{s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const CODE=/^[A-Za-z0-9_-]+$/,GR=[10,11,12];
-const KEEP={l:3,s:8};               // newest league tables / tests kept for each grade
+const KEEP={l:3,s:8,n:2};           // newest league tables / tests / name approvals kept for each grade
 const P_MAX=300,P_BYTES=12e6;       // question packs are all kept, up to these caps
 const FRESH=5*60e3;                 // a just-written value may not be readable everywhere yet
 class Bad extends Error{}
@@ -39,13 +39,13 @@ export default{async fetch(req,env){const u=new URL(req.url),p=u.pathname.replac
   if(p==="/r"&&req.method==="GET"){const since=+u.searchParams.get("since")||0,list=[];let cur;
    do{const l=await env.KV.list({prefix:"r:",cursor:cur});for(const k of l.keys){const at=(k.metadata&&k.metadata.at)||0;if(at>since)list.push({k:k.name,at})}cur=l.list_complete?null:l.cursor}while(cur);
    return J(await page(list,+env.REP_PAGE||100,async x=>{const c=await env.KV.get(x.k);return c?{at:x.at,c}:null}))}
-  // teacher → students: signed questions (p), league tables (l) and tests (s) of one grade, newer than ?since
+  // teacher → students: signed questions (p), league tables (l), tests (s) and name approvals (n) of one grade, newer than ?since
   if(p==="/f"&&req.method==="GET"){const since=+u.searchParams.get("since")||0,g=+u.searchParams.get("g")||0;
    const list=(await index(env)).filter(x=>x.at>since&&(!g||x.gs.includes(g)));
    return J(await page(list,+env.FEED_PAGE||30,async x=>{const c=await env.KV.get("f:"+x.id);return c?{id:x.id,t:x.t,at:x.at,c}:null}))}
   if(p==="/f"&&req.method==="POST"){const b=await body(req,1500000),c=String(b.c||"");if(!CODE.test(c))return J({error:"bad"},400);
    const pk=await verify(c,env.TEACHER_SIG),id=String(pk&&pk.id||"");
-   if(!pk||!/^[pls]$/.test(pk.t)||!/^[A-Za-z0-9_-]{2,32}$/.test(id))return J({error:"shape"},400);
+   if(!pk||!/^[plsn]$/.test(pk.t)||!/^[A-Za-z0-9_-]{2,32}$/.test(id))return J({error:"shape"},400);
    const gs=pk.t==="p"?[...new Set((Array.isArray(pk.qs)?pk.qs:[]).map(q=>q&&q.g))].filter(g=>GR.includes(g)):GR.includes(pk.g)?[pk.g]:[];
    if(!gs.length)return J({error:"grade"},400);
    const all=(await index(env)).filter(x=>x.id!==id);all.push({id,t:pk.t,gs,at:Date.now(),z:c.length});

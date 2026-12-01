@@ -35,12 +35,13 @@ const TEACHER=(()=>{try{const t=JSON.parse(rd("src/teacher.json"));const m=Strin
 const SITE="https://abmohammadzadeh85-lgtm.github.io/arabi/";
 // The Android download link appears in the app only once a release signed with the permanent key exists (src/apk.json → {"ready":true}).
 // The mailbox (Cloudflare Worker) once it is deployed: src/server.json → {"url":"https://…workers.dev/"}; missing → links only.
-const SERVER=(()=>{try{const u=JSON.parse(rd("src/server.json")).url;if(/^https:\/\/[a-z0-9.-]+\.workers\.dev\/$|^http:\/\/localhost:\d+\/$/.test(u))return u;throw new Error("bad url "+u)}catch(e){if(fs.existsSync("src/server.json"))throw e;return null}})();
+// MAILBOX=off node build.mjs → a build without the mailbox (used for tests, so they never write to the real one)
+const SERVER=process.env.MAILBOX==="off"?null:(()=>{try{const u=JSON.parse(rd("src/server.json")).url;if(/^https:\/\/[a-z0-9.-]+\.workers\.dev\/$|^http:\/\/localhost:\d+\/$/.test(u))return u;throw new Error("bad url "+u)}catch(e){if(fs.existsSync("src/server.json"))throw e;return null}})();
 const withServer=html=>SERVER?html.replace("connect-src 'self'","connect-src 'self' "+SERVER.replace(/\/$/,"")):html;
 const APK=(()=>{try{return JSON.parse(rd("src/apk.json")).ready?"https://github.com/abmohammadzadeh85-lgtm/arabi/releases/latest/download/arabibazi.apk":null}catch(e){return null}})();
 const TCH="سؤال‌های معلم",CHS={10:{...CHAPTERS10,90:TCH},11:{...CHAPTERS11,90:TCH},12:{...CHAPTERS12,90:TCH}};
 const APPDATA=target=>({version:VER.version,target,site:SITE,apk:APK,teacher:TEACHER,defTheme:DEF,themes:Object.fromEntries(Object.entries(THEMES).map(([id,t])=>[id,[t.name[0],t.name[1],t.bg,t.gold,t.light]])),server:SERVER,lessons:LESSONS,chapters:CHS});
-const js=target=>`var APP=${JSON.stringify(APPDATA(target)).replace(/</g,"\\u003c")};\n`+["i18n","engine","sound","crypto","ui"].map(f=>rd(`src/app/${f}.js`)).join("\n");
+const js=target=>`var APP=${JSON.stringify(APPDATA(target)).replace(/</g,"\\u003c")};\n`+["i18n","engine","sound","crypto","ui"].map(f=>rd(`src/app/${f}.js`)).join("\n").replace("/*@duel*/",()=>rd("src/app/duel.js")).replace(/^[ \t]*\/\*[^\n]*?\*\/[ \t]*$/gm,"").replace(/^\/\*[\s\S]*?\*\/$/gm,"").replace(/\n[ \t]+/g,"\n").replace(/\n{2,}/g,"\n");
 function teacherPage(){const app={version:VER.version,site:SITE,chapters:CHS,lessons:LESSONS,server:SERVER};
  return lockCSP(withServer(rd("src/teacher/index.html").replace("{{THEME}}",DEF).replace("{{LIGHT}}",THEMES[DEF].light?"1":"0").replace("{{THEMECOLOR}}",THEMES[DEF].bg).split("{{LOGO}}").join(LOGO)
   .replace("{{CSS}}",()=>css(true,"../",rd("src/teacher/teacher.css"))).replace("{{JS}}",()=>`var APP=${JSON.stringify(app)};\n`+rd("src/app/crypto.js")+"\n"+rd("src/teacher/teacher.js"))))}
@@ -79,7 +80,7 @@ const kb=n=>(n/1024).toFixed(1)+" KB",size=p=>fs.statSync(p).size;
 const appOnly=t=>Buffer.byteLength(page(t).replace(/<script type="application\/json"[\s\S]*?<\/script>/g,""));
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
 console.log(`✓ نسخهٔ ${VER.version} (کد ${VER.code}) ساخته شد. سؤال‌ها: دهم ${banks[10].length} · یازدهم ${banks[11].length} · دوازدهم ${banks[12].length}${held.length?` · قرنطینه ${held.length}`:""}`);
-console.log("خود اپ (بدون سؤال‌ها):",kb(appOnly("pwa")),"/ سقف 150 KB");
+const CAP=175*1024;console.log("خود اپ (بدون سؤال‌ها):",kb(appOnly("pwa")),"/ سقف 175 KB");if(appOnly("pwa")>CAP){console.error("✗ اپ از سقف 175 KB بزرگ‌تر شد");process.exit(1)}
 console.log("dist/standalone.html:",kb(size("dist/standalone.html")));
 for(const f of walk("dist/pwa"))console.log(f.padEnd(40),kb(size(f)));
 console.log("android/www:",kb(walk("android/www").reduce((a,f)=>a+size(f),0)));

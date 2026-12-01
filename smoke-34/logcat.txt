@@ -1,0 +1,66 @@
+12-01 21:04:04.976   843   843 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: ir.arabibazi.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-01 21:04:05.184  3616  3616 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 21:04:05.186  3616  3616 I AndroidRuntime: Using default boot image
+12-01 21:04:05.186  3616  3616 I AndroidRuntime: Leaving lock profiling enabled
+12-01 21:04:05.347  3616  3616 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 21:04:05.426  1044  1044 D CarrierSvcBindHelper: onPackageModified: ir.arabibazi.app
+12-01 21:04:05.449  1044  1350 D ImsResolver: maybeAddedImsService, packageName: ir.arabibazi.app
+12-01 21:04:05.466  3616  3616 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-01 21:04:05.466  3616  3616 W Monkey  : args: [-p, ir.arabibazi.app, -c, android.intent.category.LAUNCHER, 1]
+12-01 21:04:05.467  3616  3616 W Monkey  :  arg: "ir.arabibazi.app"
+12-01 21:04:05.467  3616  3616 W Monkey  : data="ir.arabibazi.app"
+12-01 21:04:05.995   518  2170 V SplashScreenExceptionList: SplashScreen checking exception for package ir.arabibazi.app (target sdk:34) -> false
+12-01 21:04:06.038   518  2170 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=ir.arabibazi.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-01 21:04:06.062   829   863 V WindowManagerShell: Transition requested: android.os.BinderProxy@1586e88 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=ir.arabibazi.app/.MainActivity } baseActivity=ComponentInfo{ir.arabibazi.app/ir.arabibazi.app.MainActivity} topActivity=ComponentInfo{ir.arabibazi.app/ir.arabibazi.app.MainActivity} origActivity=null realActivity=ComponentInfo{ir.arabibazi.app/ir.arabibazi.app.MainActivity} numActivities=1 lastActiveTime=45923 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@984b021} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{5af3c46 ir.arabibazi.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 21:04:06.074   518  1113 D CoreBackPreview: Window{f306a33 u0 Splash Screen ir.arabibazi.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d56729e, mPriority=0, mIsAnimationCallback=false}
+12-01 21:04:06.275  3616  3616 I AndroidRuntime: VM exiting with result code 0.
+12-01 21:04:06.309   518   537 V WindowManager: Sent Transition #7 createdAt=12-01 21:04:05.770 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=ir.arabibazi.app/.MainActivity } baseActivity=ComponentInfo{ir.arabibazi.app/ir.arabibazi.app.MainActivity} topActivity=ComponentInfo{ir.arabibazi.app/ir.arabibazi.app.MainActivity} origActivity=null realActivity=ComponentInfo{ir.arabibazi.app/ir.arabibazi.app.MainActivity} numActivities=1 lastActiveTime=45923 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1c1fe0c Task{f28fee2 #8 type=standard A=10192:ir.arabibazi.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{4490355 ir.arabibazi.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 21:04:06.309   518   537 V WindowManager:     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{1c1fe0c Task{f28fee2 #8 type=standard A=10192:ir.arabibazi.app}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x2624de3 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{ad8816a Task{9e6892a #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x50aefd3 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-01 21:04:06.465   518   549 I ActivityManager: Start proc 3687:ir.arabibazi.app/u0a192 for next-top-activity {ir.arabibazi.app/ir.arabibazi.app.MainActivity}
+12-01 21:04:06.767  3687  3687 D nativeloader: Configuring clns-6 for other apk /data/app/~~5MXMwhuSlbvLCfNGuGQBPw==/ir.arabibazi.app-Uo64nnmSCXbhinOwbigbTA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~5MXMwhuSlbvLCfNGuGQBPw==/ir.arabibazi.app-Uo64nnmSCXbhinOwbigbTA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/ir.arabibazi.app
+12-01 21:04:06.835  3687  3687 V GraphicsEnvironment: ANGLE GameManagerService for ir.arabibazi.app: false
+12-01 21:04:06.835  3687  3687 V GraphicsEnvironment: ir.arabibazi.app is not listed in per-application setting
+12-01 21:04:07.188  3687  3760 I cr_VariationsUtils: Failed reading seed file "/data/user/0/ir.arabibazi.app/app_webview/variations_seed_new"
+12-01 21:04:07.188  3687  3760 I cr_VariationsUtils: Failed reading seed file "/data/user/0/ir.arabibazi.app/app_webview/variations_seed"
+12-01 21:04:07.282  3687  3769 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-01 21:04:07.356  3687  3775 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-01 21:04:07.356  3687  3773 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-01 21:04:07.516  3687  3687 D Capacitor: Starting BridgeActivity
+12-01 21:04:07.647   518   549 I ActivityManager: Start proc 3812:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {ir.arabibazi.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-01 21:04:07.819   518  2166 D CoreBackPreview: Window{dcdb889 u0 ir.arabibazi.app/ir.arabibazi.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@43549a2, mPriority=0, mIsAnimationCallback=false}
+12-01 21:04:07.992   518   549 I ActivityManager: Start proc 3871:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-01 21:04:08.086  3812  3812 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-01 21:04:08.193   518   537 I ActivityTaskManager: Displayed ir.arabibazi.app/.MainActivity for user 0: +2s541ms
+12-01 21:04:08.906   518  2883 W InputManager-JNI: Input channel object 'f306a33 Splash Screen ir.arabibazi.app (client)' was disposed without first being removed with the input manager!
+12-01 21:04:08.911   518   816 D CoreBackPreview: Window{f306a33 u0 Splash Screen ir.arabibazi.app EXITING}: Setting back callback null
+12-01 21:04:10.085  3871  4007 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-01 21:04:14.458  3687  4321 D ProfileInstaller: Installing profile for ir.arabibazi.app
+12-01 21:04:14.908  1610  1610 I AiAiEcho: AppFetcherImplV2 updateApps package:[ir.arabibazi.app], userId:[0], reason:[package is added.].
+12-01 21:04:14.910  1610  1610 I AiAiEcho: AppFetcherImpl onPackageChanged ir.arabibazi.app.
+12-01 21:04:14.911  1610  3454 I AiAiEcho: AppIndexer Package:[ir.arabibazi.app] UserProfile:[0] Enabled:[true].
+12-01 21:04:14.911  1610  3454 I AiAiEcho: AppFetcherImplV2 updateApps package:[ir.arabibazi.app], userId:[0], reason:[package is updated.].
+12-01 21:04:15.279  4414  4414 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 21:04:15.295  4414  4414 I AndroidRuntime: Using default boot image
+12-01 21:04:15.295  4414  4414 I AndroidRuntime: Leaving lock profiling enabled
+12-01 21:04:15.391  4414  4414 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 21:04:15.454  4414  4414 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 21:04:16.798  4414  4414 D AndroidRuntime: Shutting down VM
+12-01 21:04:17.654  1421  4105 I FontLog : Package ir.arabibazi.app has no metadata [CONTEXT service_id=132 ]
+12-01 21:04:17.714  1450  4393 I BlockstoreStorage: Clearing Blockstore Data for package ir.arabibazi.app [CONTEXT service_id=258 ]
+12-01 21:04:18.358  4656  4656 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 21:04:18.367  4656  4656 I AndroidRuntime: Using default boot image
+12-01 21:04:18.367  4656  4656 I AndroidRuntime: Leaving lock profiling enabled
+12-01 21:04:18.440  4656  4656 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 21:04:18.494  4656  4656 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 21:04:19.620  4656  4656 D AndroidRuntime: Shutting down VM
+12-01 21:04:24.750  4860  4860 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 21:04:24.774  4860  4860 I AndroidRuntime: Using default boot image
+12-01 21:04:24.775  4860  4860 I AndroidRuntime: Leaving lock profiling enabled
+12-01 21:04:24.887  4860  4860 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 21:04:24.945  4860  4860 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-01 21:04:24.945  4860  4860 W Monkey  : args: [-p, ir.arabibazi.app, -c, android.intent.category.LAUNCHER, 1]
+12-01 21:04:24.946  4860  4860 W Monkey  :  arg: "ir.arabibazi.app"
+12-01 21:04:24.946  4860  4860 W Monkey  : data="ir.arabibazi.app"
+12-01 21:04:24.974   518  2883 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=ir.arabibazi.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-01 21:04:24.989   829   863 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{ir.arabibazi.app/ir.arabibazi.app.MainActivity}
+12-01 21:04:25.008  4860  4860 I AndroidRuntime: VM exiting with result code 0.

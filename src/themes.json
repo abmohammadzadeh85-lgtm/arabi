@@ -19,6 +19,66 @@
    "شیشه و جوهر"
   ]
  },
+ "oasis": {
+  "bg": "#FDF6EC",
+  "bg2": "#F6E9D7",
+  "card": "#FFFFFF",
+  "ink": "#2D221C",
+  "dim": "#7A675B",
+  "line": "#EADBC8",
+  "gold": "#BA5430",
+  "sage": "#178474",
+  "rust": "#A65B06",
+  "on": "#FFFFFF",
+  "r": 16,
+  "light": 1,
+  "ok": "#178474",
+  "bad": "#C2410C",
+  "name": [
+   "Desert Oasis",
+   "واحهٔ صحرا"
+  ]
+ },
+ "cyber": {
+  "bg": "#070B14",
+  "bg2": "#0A101D",
+  "card": "#10182A",
+  "ink": "#F8FAFC",
+  "dim": "#94A3B8",
+  "line": "#1C2A47",
+  "gold": "#FFB800",
+  "sage": "#00F0FF",
+  "rust": "#FF007A",
+  "on": "#070B14",
+  "r": 14,
+  "light": 0,
+  "ok": "#34F5C5",
+  "bad": "#FF4D8D",
+  "name": [
+   "Neo-Arabian Cyber",
+   "سایبر عربی"
+  ]
+ },
+ "kingdom": {
+  "bg": "#F4EBD9",
+  "bg2": "#EADBC0",
+  "card": "#FFF9EE",
+  "ink": "#332014",
+  "dim": "#6E5442",
+  "line": "#C4A484",
+  "gold": "#7A4B2A",
+  "sage": "#4A7C44",
+  "rust": "#B85A2F",
+  "on": "#FFF9EE",
+  "r": 12,
+  "light": 1,
+  "ok": "#3E7B3A",
+  "bad": "#B23A2A",
+  "name": [
+   "Oasis Kingdom",
+   "پادشاهی واحه"
+  ]
+ },
  "dark": {
   "bg": "#101410",
   "bg2": "#171B15",

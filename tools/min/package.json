@@ -1,0 +1,9 @@
+{
+  "name": "arabibazi-build-min",
+  "private": true,
+  "description": "Only used by build.mjs to shrink the app's script (terser) and styles (csso). Install with: npm ci",
+  "dependencies": {
+    "csso": "5.0.5",
+    "terser": "5.51.4"
+  }
+}

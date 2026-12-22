@@ -17,6 +17,7 @@ CODE=$(node -p "require('$ROOT/src/version.json').code")
 say "عربی‌بازی $VER (versionCode $CODE)"
 
 say "1) web app → android/www"
+( cd "$ROOT/tools/min" && npm ci --no-audit --no-fund )   # terser, to shrink the app's script
 ( cd "$ROOT" && node build.mjs )
 grep -q '"target":"apk"' www/index.html
 

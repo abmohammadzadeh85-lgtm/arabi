@@ -23,6 +23,7 @@ printf '{"url": "%s"}\n' "$OUT" > src/server.json
 node -e 'const fs=require("fs"),f="src/version.json",v=JSON.parse(fs.readFileSync(f,"utf8")),p=v.version.split(".").map(Number);p[2]++;
  fs.writeFileSync(f,JSON.stringify({version:p.join("."),code:v.code+1}).replace(/":/g,"\": ").replace(/,"/g,", \"")+"\n")'
 VER=$(node -p 'require("./src/version.json").version')
+( cd tools/min && npm ci --no-audit --no-fund >/dev/null )
 node build.mjs
 grep -q "connect-src 'self' ${OUT%/}" dist/pwa/index.html
 grep -q "connect-src 'self' ${OUT%/}" dist/pwa/t/index.html

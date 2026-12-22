@@ -24,7 +24,8 @@ const one=v=>{let d=0;for(const ch of v.trim()){if(ch==="(")d++;else if(ch===")"
 const FB={"inset":v=>`top:${v};right:${v};bottom:${v};left:${v}`,"inset-inline":v=>`left:${v};right:${v}`,"inset-block":v=>`top:${v};bottom:${v}`,"margin-inline":v=>`margin-left:${v};margin-right:${v}`,"padding-inline":v=>`padding-left:${v};padding-right:${v}`};
 const compat=c=>c.replace(/([;{\s])(inset|inset-inline|inset-block|margin-inline|padding-inline):([^;}]+)/g,(m,pre,prop,val)=>one(val)&&!/!important/.test(val)?`${pre}${FB[prop](val.trim())};${prop}:${val}`:m)
  .replace(/([;{\s])(min-height|height):100dvh/g,"$1$2:100vh;$2:100dvh");
-const css=(withFont,pre="./",extra="")=>compat((withFont?fontCSS(pre)+"\n":"")+themeCSS+"\n"+strip(rd("src/app/style.css"))+(extra?"\n"+strip(extra):""));
+const CSSO=(()=>{try{return createRequire(import.meta.url)("./tools/min/node_modules/csso")}catch(e){return null}})();
+const css=(withFont,pre="./",extra="")=>(x=>CSSO?CSSO.minify(x,{restructure:false,comments:false}).css:x)(compat((withFont?fontCSS(pre)+"\n":"")+themeCSS+"\n"+strip(rd("src/app/style.css"))+(extra?"\n"+strip(extra):"")));
 const MASCOT=rd("src/mascot.svg.txt").trim();
 const LOGO=`<span class="logo">${MASCOT}</span>`;
 const LETTERS="ا ب ت ث ج ح خ د ر س ص ع ق ک ل م ن ه".split(" ");
@@ -41,7 +42,12 @@ const withServer=html=>SERVER?html.replace("connect-src 'self'","connect-src 'se
 const APK=(()=>{try{return JSON.parse(rd("src/apk.json")).ready?"https://github.com/abmohammadzadeh85-lgtm/arabi/releases/latest/download/arabibazi.apk":null}catch(e){return null}})();
 const TCH="سؤال‌های معلم",CHS={10:{...CHAPTERS10,90:TCH},11:{...CHAPTERS11,90:TCH},12:{...CHAPTERS12,90:TCH}};
 const APPDATA=target=>({version:VER.version,target,site:SITE,apk:APK,teacher:TEACHER,defTheme:DEF,themes:Object.fromEntries(Object.entries(THEMES).map(([id,t])=>[id,[t.name[0],t.name[1],t.bg,t.gold,t.light]])),server:SERVER,lessons:LESSONS,chapters:CHS});
-const js=target=>`var APP=${JSON.stringify(APPDATA(target)).replace(/</g,"\\u003c")};\n`+["i18n","engine","sound","crypto","ui"].map(f=>rd(`src/app/${f}.js`)).join("\n").replace("/*@duel*/",()=>rd("src/app/duel.js")).replace(/^[ \t]*\/\*[^\n]*?\*\/[ \t]*$/gm,"").replace(/^\/\*[\s\S]*?\*\/$/gm,"").replace(/\n[ \t]+/g,"\n").replace(/\n{2,}/g,"\n");
+// The app's script, shrunk with terser when tools/min is installed (cd tools/min && npm ci); the size cap is checked on the result.
+const RAWJS=["i18n","engine","sound","crypto","ui"].map(f=>rd(`src/app/${f}.js`)).join("\n").replace("/*@duel*/",()=>rd("src/app/duel.js"));
+const TERSER=(()=>{try{return createRequire(import.meta.url)("./tools/min/node_modules/terser")}catch(e){return null}})();
+const APPJS=TERSER?(await TERSER.minify(RAWJS,{ecma:2017,compress:{passes:2},mangle:true,format:{comments:false}})).code
+ :(console.warn("⚠ terser نصب نیست (cd tools/min && npm ci)؛ اسکریپت فشرده نشد"),RAWJS.replace(/^[ \t]*\/\*[^\n]*?\*\/[ \t]*$/gm,"").replace(/^\/\*[\s\S]*?\*\/$/gm,"").replace(/\n[ \t]+/g,"\n").replace(/\n{2,}/g,"\n"));
+const js=target=>`var APP=${JSON.stringify(APPDATA(target)).replace(/</g,"\\u003c")};\n`+APPJS;
 function teacherPage(){const app={version:VER.version,site:SITE,chapters:CHS,lessons:LESSONS,server:SERVER};
  return lockCSP(withServer(rd("src/teacher/index.html").replace("{{THEME}}",DEF).replace("{{LIGHT}}",THEMES[DEF].light?"1":"0").replace("{{THEMECOLOR}}",THEMES[DEF].bg).split("{{LOGO}}").join(LOGO)
   .replace("{{CSS}}",()=>css(true,"../",rd("src/teacher/teacher.css"))).replace("{{JS}}",()=>`var APP=${JSON.stringify(app)};\n`+rd("src/app/crypto.js")+"\n"+rd("src/teacher/teacher.js"))))}

@@ -1,0 +1,71 @@
+12-23 10:16:28.047   422   422 V installd: DexInv: --- END '/data/app/~~PbQvmj3BItYSwyfj8Bn76w==/ir.arabibazi.app-3WKY_bHxnTkYughQMVfx2A==/base.apk' (success) ---
+12-23 10:16:28.074   494   550 V BackupManagerService: [UserID:0] restoreAtInstall pkg=ir.arabibazi.app token=1 restoreSet=0
+12-23 10:16:28.465  1398  1398 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:ir.arabibazi.app flg=0x4000010 (has extras) }
+12-23 10:16:28.466  1533  1533 I MediaProvider: Invalidating LocalCallingIdentity cache for package ir.arabibazi.app. Reason: package android.intent.action.PACKAGE_ADDED
+12-23 10:16:28.494   689   689 D AvrcpMediaPlayerList: Name of package changed: ir.arabibazi.app
+12-23 10:16:29.213   689   689 D AvrcpMediaPlayerList: Name of package changed: ir.arabibazi.app
+12-23 10:16:29.877   494  2195 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:ir.arabibazi.app flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-23 10:16:29.880   494   533 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:ir.arabibazi.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-23 10:16:29.880   494   533 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:ir.arabibazi.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-23 10:16:29.880   494   533 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:ir.arabibazi.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-23 10:16:29.881   494   533 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:ir.arabibazi.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-23 10:16:29.881   494   533 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:ir.arabibazi.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-23 10:16:29.962  1154  3946 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:ir.arabibazi.app flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 10:16:29.966  1154  2802 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:ir.arabibazi.app flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 10:16:30.057  1154  3946 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:ir.arabibazi.app flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-23 10:16:30.078  1154  2476 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:ir.arabibazi.app flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-23 10:16:30.166  1638  3838 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:ir.arabibazi.app flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-23 10:16:30.173  1638  3211 I FontsPackageChangeOp: Package ir.arabibazi.app has no metadata
+12-23 10:16:30.179  1638  3838 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://y5Z1MLKfruZwo546DNSySorBDusrST7Dg361QWPcRnxRfzDdRcbzYxZ_9SJuK3nFBrJXlmKZPvV0Vy3424212A==@ir.arabibazi.app/ was not found. Marking affiliation data as stale...
+12-23 10:16:30.225  3971  3971 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:16:30.247  3971  3971 I AndroidRuntime: Using default boot image
+12-23 10:16:30.247  3971  3971 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:16:30.634  3971  3971 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-23 10:16:30.635  3971  3971 W Monkey  : args: [-p, ir.arabibazi.app, -c, android.intent.category.LAUNCHER, 1]
+12-23 10:16:30.635  3971  3971 W Monkey  :  arg: "ir.arabibazi.app"
+12-23 10:16:30.635  3971  3971 W Monkey  : data="ir.arabibazi.app"
+12-23 10:16:30.730   494   681 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=ir.arabibazi.app/.MainActivity} from uid 2000
+12-23 10:16:31.000   494   534 I ActivityManager: Start proc 4032:ir.arabibazi.app/u0a167 for pre-top-activity {ir.arabibazi.app/ir.arabibazi.app.MainActivity}
+12-23 10:16:31.000  3971  3971 I AndroidRuntime: VM exiting with result code 0.
+12-23 10:16:32.056   494   534 I ActivityManager: Start proc 4069:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {ir.arabibazi.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-23 10:16:32.061  4032  4032 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/ir.arabibazi.app/cache/WebView/Crashpad: No such file or directory (2)
+12-23 10:16:32.082  4032  4032 I TetheringManager: registerTetheringEventCallback:ir.arabibazi.app
+12-23 10:16:32.094  4032  4088 W chromium: [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+12-23 10:16:32.132  4032  4032 D Capacitor: Starting BridgeActivity
+12-23 10:16:36.427   494   532 D ArtManagerInternalImpl: /data/misc/iorapd/ir.arabibazi.app/13/ir.arabibazi.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-23 10:16:36.443   494   532 I ActivityTaskManager: Displayed ir.arabibazi.app/.MainActivity: +1s847ms
+12-23 10:16:37.475  4032  4351 D ProfileInstaller: Installing profile for ir.arabibazi.app
+12-23 10:16:37.719   424  4026 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/ir.arabibazi.app/13/ir.arabibazi.app.MainActivity/raw_traces/1798020997396356721.perfetto_trace.pb
+12-23 10:16:39.610  4423  4423 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:16:39.619  4423  4423 I AndroidRuntime: Using default boot image
+12-23 10:16:39.619  4423  4423 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:16:39.840  4423  4423 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:16:40.961  4423  4423 D AndroidRuntime: Shutting down VM
+12-23 10:16:42.212  4830  4830 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:16:42.230  4830  4830 I AndroidRuntime: Using default boot image
+12-23 10:16:42.230  4830  4830 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:16:42.288   494   534 I ActivityManager: Start proc 4875:com.android.chrome/u0a131 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-23 10:16:42.538  4830  4830 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:16:43.623  4830  4830 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8f4a; boundsInParent: Rect(0, 0 - 394, 4); boundsInScreen: Rect(0, 145 - 1083, 156); packageName: ir.arabibazi.app; className: android.view.View; text: ; error: ; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: padC; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_NEXT_HTML_ELEMENT - null, AccessibilityAction: ACTION_PREVIOUS_HTML_ELEMENT - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_CONTEXT_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:16:43.643  4830  4830 D AndroidRuntime: Shutting down VM
+12-23 10:16:45.140  5309  5309 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:16:45.143  5309  5309 I AndroidRuntime: Using default boot image
+12-23 10:16:45.143  5309  5309 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:16:45.436  5309  5309 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:16:45.472  5309  5309 D AndroidRuntime: Shutting down VM
+12-23 10:16:45.492   494   566 I ActivityTaskManager: moveTaskToBack: Task{ffd48df #9 visible=true type=standard mode=fullscreen translucent=false A=10167:ir.arabibazi.app U=0 StackId=9 sz=1}
+12-23 10:16:48.408  5523  5523 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:16:48.424  5523  5523 I AndroidRuntime: Using default boot image
+12-23 10:16:48.425  5523  5523 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:16:48.603  5523  5523 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:16:48.606  5523  5523 D AndroidRuntime: Shutting down VM
+12-23 10:16:51.562  5727  5727 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:16:51.577  5727  5727 I AndroidRuntime: Using default boot image
+12-23 10:16:51.577  5727  5727 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:16:51.701  5727  5727 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-23 10:16:51.701  5727  5727 W Monkey  : args: [-p, ir.arabibazi.app, -c, android.intent.category.LAUNCHER, 1]
+12-23 10:16:51.702  5727  5727 W Monkey  :  arg: "ir.arabibazi.app"
+12-23 10:16:51.702  5727  5727 W Monkey  : data="ir.arabibazi.app"
+12-23 10:16:51.756   494  1560 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=ir.arabibazi.app/.MainActivity} from uid 2000
+12-23 10:16:51.831  5727  5727 I AndroidRuntime: VM exiting with result code 0.
+12-23 10:16:52.096   494   532 D ArtManagerInternalImpl: /data/misc/iorapd/ir.arabibazi.app/13/ir.arabibazi.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist

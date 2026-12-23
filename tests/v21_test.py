@@ -21,7 +21,7 @@ with sync_playwright() as p:
         pg.goto(URL);pg.wait_for_selector("#lrow .lcard",timeout=15000);pg.wait_for_selector("#intro",state="hidden",timeout=8000);return pg
     # ---------- verb blitz ----------
     for g in (10,11,12):
-        pg=page(g);pg.click('[data-act="blitz"]');pg.wait_for_selector("#play.bz:not([hidden])")
+        pg=page(g,"s.bz=3");pg.click('[data-act="blitz"]');pg.wait_for_selector("#play.bz:not([hidden])")
         qs=pg.evaluate("__app.ses().qs.map(function(q){return{g:q.g,q:q.q,a:q.a}})")
         R[f"blitz{g}_own_grade_only"]=len(qs)==10 and all(q["g"]==g for q in qs)
         R[f"blitz{g}_verb_questions"]=all(any(w in q["q"].split("\n")[0] for w in ["فعل","صیغه","باب","مضارع","ماضی","مجهول","ترجمه","جای خالی"]) for q in qs)
@@ -37,7 +37,7 @@ with sync_playwright() as p:
             R["blitz_no_right_wrong_during_run"]=sum(fb)==0
             s=pg.evaluate("__app.S.hist[10].slice(-1)[0]");R["blitz_9_right_1_timeout"]=s["ok"]==9 and s["n"]==10 and s["m"]=="blitz"
             R["blitz_time_bonus_shown"]="پاداش وقت" in pg.inner_text("#rXP")
-            R["blitz_feed"]=pg.evaluate("__app.S.farm.feed")
+            R["blitz_reward_waits_for_pick"]=bool(pg.evaluate("__app.S.rwd&&__app.S.rwd.n>0")) and pg.locator("#rRw .rwo").count()==4
         pg.context.close()
     # ---------- football duel against the computer ----------
     pg=page(11);pg.click('[data-act="duel"]');pg.wait_for_selector("#dlg:not([hidden])");pg.click('#dlg button >> nth=0');pg.wait_for_selector("#duel:not([hidden])")
@@ -81,7 +81,7 @@ with sync_playwright() as p:
     pg=page(10,old);pg.wait_for_selector("#dlg:not([hidden])",timeout=6000);R["farm_death_news"]="مُرد" in pg.inner_text("#dlg")
     pg.click("#dlg button >> nth=0");pg.wait_for_selector("#v-farm:not([hidden])");ft=pg.inner_text("#v-farm")
     R["farm_shows_grave_and_buy_back"]="🪦" in ft and "دوباره بخر" in ft
-    pg.click('[data-act="revive"]');R["farm_revived"]=pg.evaluate("!__app.S.farm.dead.sheep&&__app.S.farm.an.sheep===60&&__app.S.farm.feed===20")
+    pg.click('[data-act="revive"]');R["farm_revived"]=pg.evaluate("!__app.S.farm.dead.sheep&&__app.S.farm.an.sheep===60&&__app.S.farm.res.hay===10")
     pg.screenshot(path="/tmp/v21_farm.png");pg.context.close()
     # ---------- league: zones, movement, live estimate; badges ----------
     lg="s.devh='me12345678901234';s.lg={10:{s:Date.now()-5*864e5,e:Date.now()+9*864e5,at:Date.now(),sid:'L1',rows:[['آ',900,'x1'],['ب',800,'x2'],['سارا م.',700,'me12345678901234'],['د',600,'x4'],['ه',500,'x5'],['و',400,'x6'],['ز',300,'x7'],['ح',200,'x8'],['ط',100,'x9']]}};s.lgPrev={10:{me12345678901234:5,x1:0}};s.day={};s.day[(function(d){return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()})(new Date())]=850;s.medals=[1,0,2];s.xp=1200"
@@ -99,7 +99,7 @@ with sync_playwright() as p:
     pg=page(10);pg.click('[data-act="settings"]');pg.fill("#nmEdit","سارا م");pg.click('[data-act="saveName"]');R["name_free_before_first_report"]=pg.evaluate("__app.S.name")=="سارا م";pg.context.close()
     # ---------- home screenshot ----------
     pg=page(10);pg.screenshot(path="/tmp/v21_home.png");pg.click('[data-act="duel"]');pg.click('#dlg button >> nth=0');pg.wait_for_timeout(1600);pg.screenshot(path="/tmp/v21_duel.png");pg.context.close()
-    pg=page(11);pg.click('[data-act="blitz"]');pg.wait_for_timeout(1200);pg.screenshot(path="/tmp/v21_blitz.png");pg.context.close()
+    pg=page(11,"s.bz=1");pg.click('[data-act="blitz"]');pg.wait_for_timeout(1200);pg.screenshot(path="/tmp/v21_blitz.png");pg.context.close()
     R["errors"]=errs;b.close()
 print(json.dumps(R,ensure_ascii=False,indent=1))
 bad=[k for k,v in R.items() if v is False or (k=="errors" and v)];print("FAILED: "+", ".join(bad) if bad else "all passed")

@@ -69,21 +69,26 @@ function dCpu(){var o=DU,me=dActor();if(o.ph==="def"){var gd=dGoal(o.has),r=Math
  var bk=-1,bs=-1e9,cy=dXY(me,o.car)[1];for(var j=0;j<11;j++)if(j!==o.car){var pc=dPassCost(j);if(pc.c>o.en[me])continue;var gain=(dXY(me,j)[1]-cy)*(me?1:-1),sc=gain-pc.r*14-pc.c*3-(j===o.blk?99:0);if(sc>bs){bs=sc;bk=j}}
  if(bk>=0&&bs>4)return dPass(bk);if(o.en[me]>=1&&g>30)return dDrib();if(bk>=0)return dPass(bk);dDrib()}
 function dCpuCharge(then){var o=DU,me=dActor(),n=0;for(var i=0;i<3;i++)if(Math.random()<.65)n++;o.en[me]=Math.min(30,o.en[me]+4*n);dLog("⚡ "+t("dLogCharge",{n:dName(me),p:num(4*n)}));dDraw();setTimeout(function(){if(DU===o&&!o.end)then()},reduced?60:700)}
-/* recharge: three quick questions of this student's own grade, +4 energy for each right answer */
+/* recharge: three quick questions of this student's own grade, +4 energy for each right answer; 7 seconds each (time runs out = a wrong answer) */
+var DQT=7000;
 function dCharge(){var o=DU;if(!o||o.end||DQ)return;var me=dActor();if(!dSelf(me))return;
  var pool=Engine.poolFor(o.g).filter(function(q){var s=split(q.q);return s[0].length<=70&&s[1].length<=80&&q.o.every(function(x){return String(x).length<=40})});
  DQ={tm:me,qs:shuf(pool).slice(0,3),i:0,got:0};dDraw();dQ()}
 function dQ(){var b=$("#dQ"),q=DQ.qs[DQ.i];if(!q||q.g!==S.grade){dQEnd();return}b.textContent="";b.hidden=false;var s=split(q.q);
  b.appendChild(el("small","muted",t("dQHead",{n:dName(DQ.tm),i:num(DQ.i+1)})));b.appendChild(el("p","prompt",s[0]));if(s[1]){var st=rich(el("p","stem"),s[1]);st.lang="ar";st.dir="rtl";b.appendChild(st)}
- var os=el("div","opts");q.o.forEach(function(x,i){var o=el("button","opt glass"+(isAr(x)?" ar":""));o.dataset.act="dAns";o.dataset.i=i;o.appendChild(el("span","k",LET[LANG][i]));o.appendChild(el("span","tx",x));os.appendChild(o)});b.appendChild(os)}
-function dAns(i){if(!DQ||DQ.wait)return;var q=DQ.qs[DQ.i],ok=i===q.a,p=gp(q.g),x=p[q.id]||[0,0],w=gw(q.g),k=w.indexOf(q.id);x[ok?0:1]++;p[q.id]=x;if(ok){if(k>=0)w.splice(k,1)}else if(k<0)w.push(q.id);
+ var os=el("div","opts");q.o.forEach(function(x,i){var o=el("button","opt glass"+(isAr(x)?" ar":""));o.dataset.act="dAns";o.dataset.i=i;o.appendChild(el("span","k",LET[LANG][i]));o.appendChild(el("span","tx",x));os.appendChild(o)});b.appendChild(os);
+ var tb=el("div","dqt"),ti=el("i"),tn=el("b",null,"⏱ "+num(DQT/1000));tb.appendChild(ti);tb.appendChild(tn);b.insertBefore(tb,b.children[1]);
+ var last=Date.now(),id=0;DQ.dl=last+DQT;DQ.tk=id=setInterval(function(){var now=Date.now();if(!DQ||DQ.tk!==id||$("#duel").hidden){clearInterval(id);return}
+  if(document.hidden||!$("#dlg").hidden)DQ.dl+=now-last;last=now;if(DQ.wait)return;var left=DQ.dl-now;tn.textContent="⏱ "+num(Math.max(0,Math.ceil(left/1000)));ti.style.transform="scaleX("+Math.max(0,left/DQT).toFixed(3)+")";tb.classList.toggle("lo",left<3500);
+  if(left<=0){clearInterval(id);toast("⏱ "+t("dTimeUp"));dAns(-1)}},100)}
+function dAns(i){if(!DQ||DQ.wait)return;clearInterval(DQ.tk);var q=DQ.qs[DQ.i],ok=i===q.a,p=gp(q.g),x=p[q.id]||[0,0],w=gw(q.g),k=w.indexOf(q.id);x[ok?0:1]++;p[q.id]=x;if(ok){if(k>=0)w.splice(k,1)}else if(k<0)w.push(q.id);
  DQ.wait=1;if(ok){DQ.got++;DU.ok++;DU.xp+=5}document.querySelectorAll("#dQ .opt").forEach(function(b,j){b.disabled=true;if(j===q.a)b.classList.add("ok");else if(j===i)b.classList.add("bad")});
  SFX.play(ok?"correct":"wrong");save();setTimeout(function(){if(!DQ)return;DQ.wait=0;DQ.i++;if(DQ.i>=DQ.qs.length)dQEnd();else dQ()},ok?650:1300)}
-function dQEnd(){var o=DU,d=DQ;DQ=null;$("#dQ").hidden=true;if(!o)return;o.en[d.tm]=Math.min(30,o.en[d.tm]+4*d.got);dLog("⚡ "+t("dLogCharge",{n:dName(d.tm),p:num(4*d.got)}));dNext()}
+function dQEnd(){var o=DU,d=DQ;if(d)clearInterval(d.tk);DQ=null;$("#dQ").hidden=true;if(!o)return;o.en[d.tm]=Math.min(30,o.en[d.tm]+4*d.got);dLog("⚡ "+t("dLogCharge",{n:dName(d.tm),p:num(4*d.got)}));dNext()}
 function dFinish(){var o=DU;o.end=true;var w=o.sc[0]>o.sc[1]?0:o.sc[1]>o.sc[0]?1:-1,bonus=o.mode==="cpu"?(w===0?20:w<0?5:0):0,xp=o.xp+bonus;
  if(o.mode==="cpu"){var R=S.duel=S.duel||{w:0,d:0,l:0};R[w===0?"w":w<0?"d":"l"]++}
  if(xp){var tk=dayKey(Date.now());S.xp=(S.xp||0)+xp;S.day=S.day||{};S.day[tk]=(S.day[tk]||0)+xp}if(o.ok)S.mbxD=Date.now();save();dDraw();SFX.play(w===0||o.mode==="two"?"streak":"end");
  var msg=(w<0?t("dDraw"):t("dWin",{n:dName(w)}))+" "+num(o.sc[0])+" – "+num(o.sc[1])+" · "+t("dXp",{x:num(xp),q:num(o.ok)});
  dialog(t("dFull"),msg,[{label:t("dAgain"),val:1,primary:true},{label:t("home"),val:0}]).then(function(v){if(v)duelStart(o.mode);else{DU=null;showMain()}})}
 function duelMenu(){dialog("⚽ "+t("duel"),t("duelRules"),[{label:"🤖 "+t("dVsCpu"),val:"cpu",primary:true},{label:"👥 "+t("dTwo"),val:"two"},{label:t("cancel"),val:0}]).then(function(v){if(v)duelStart(v)})}
-function duelQuit(){dialog(t("quitQ"),t("dQuitMsg"),[{label:t("yesQuit"),val:1,primary:true},{label:t("stay"),val:0}]).then(function(v){if(v){DU=null;DQ=null;$("#dQ").hidden=true;showMain()}})}
+function duelQuit(){dialog(t("quitQ"),t("dQuitMsg"),[{label:t("yesQuit"),val:1,primary:true},{label:t("stay"),val:0}]).then(function(v){if(v){if(DQ)clearInterval(DQ.tk);DU=null;DQ=null;$("#dQ").hidden=true;showMain()}})}

@@ -58,7 +58,7 @@ function doUnlock(){if(busy)return;var f=rd(FK,{n:0,t:0}),wait=f.n>2?Math.min(60
  var p=$("#pu").value;if(!p)return;busy=true;msg("unMsg","در حال باز کردن…",true);
  unwrapPriv(VAULT,p).then(importPriv).then(function(k){busy=false;wr(FK,{n:0,t:0});KEYS=k;$("#pu").value="";enterDash()})
   .catch(function(){busy=false;wr(FK,{n:f.n+1,t:Date.now()});msg("unMsg","رمز درست نیست.")})}
-function enterDash(){show("s-dash");tab("rep");$("#tcode2").textContent=teacherCode();bkAge();var pb=$('[data-act="pull"]');if(pb)pb.hidden=!SRV;$("#impAuto").hidden=!SRV;$("#impLink").hidden=!!SRV;
+function enterDash(){PREV=rd(VK2,0);wr(VK2,Date.now());show("s-dash");tab("today");$("#tcode2").textContent=teacherCode();bkAge();var pb=$('[data-act="pull"]');if(pb)pb.hidden=!SRV;$("#impAuto").hidden=!SRV;$("#impLink").hidden=!!SRV;
  loadReports().then(function(){if(PEND.length){var p=PEND.splice(0);return importCodes(p).then(toastImport)}}).then(function(){return fetchReports(true)});idle()}
 function idle(){clearTimeout(idleT);idleT=setTimeout(function(){if(KEYS)lockScreen()},20*60*1000)}
 ["click","keydown","touchstart"].forEach(function(ev){addEventListener(ev,function(){if(KEYS)idle()},{passive:true})});
@@ -67,7 +67,9 @@ function bkAge(){var t=rd(BK,0);$("#bkAge").textContent=t?"آخرین پشتیب
 function clampReport(r){if(!r||r.t!=="r"||typeof r.id!=="string")return null;var g=+r.g;if([10,11,12].indexOf(g)<0)return null;
  var out={id:String(r.id).slice(0,40),n:String(r.n||"بی‌نام").slice(0,40),g:g,at:+r.at||0,ver:String(r.ver||"").slice(0,12),gr:{}};
  Object.keys(r.gr||{}).forEach(function(k){var x=r.gr[k],gg=+k;if([10,11,12].indexOf(gg)<0||!x)return;var ch={};Object.keys(x.ch||{}).forEach(function(c){var v=x.ch[c];if(Array.isArray(v)&&v.length===4)ch[+c]=v.map(function(z){return Math.max(0,Math.min(1e6,+z||0))})});
-  out.gr[gg]={ch:ch,ans:+x.ans||0,ok:+x.ok||0,ses:+x.ses||0,best:+x.best||0,wr:+x.wr||0,last:Array.isArray(x.last)?x.last.slice(-10):[]}});
+  out.gr[gg]={ch:ch,ans:+x.ans||0,ok:+x.ok||0,ses:+x.ses||0,best:+x.best||0,wr:+x.wr||0,last:Array.isArray(x.last)?x.last.slice(-10):[],wq:(Array.isArray(x.wq)?x.wq:[]).slice(-30).filter(function(q){return typeof q==="string"&&/^[0-9a-z_-]{4,48}$/i.test(q)})}});
+ var sr={};if(r.sr&&typeof r.sr==="object")Object.keys(r.sr).slice(0,30).forEach(function(k){var v=r.sr[k];if(/^[A-Za-z0-9_-]{4,24}$/.test(k)&&Array.isArray(v)&&v.length===5)sr[k]=v.map(function(z){return Math.max(0,Math.min(1e13,+z||0))})});out.sr=sr;
+ out.ms=(Array.isArray(r.ms)?r.ms:[]).slice(-20).filter(function(m){return typeof m==="string"&&/^[A-Za-z0-9_-]{4,24}$/.test(m)});
  out.nreq=typeof r.nreq==="string"?r.nreq.trim().replace(/\s+/g," ").slice(0,40):"";out.xp=Math.max(0,Math.min(1e7,+r.xp||0));out.stk=Math.max(0,Math.min(9999,+r.stk||0));out.day=(Array.isArray(r.day)?r.day:[]).slice(-90).filter(function(d){return Array.isArray(d)&&d[0]>20200101&&d[0]<21000101}).map(function(d){return[+d[0],Math.max(0,Math.min(5000,+d[1]||0))]});return out}
 function addReport(r){var s=STUD[r.id];if(!s)s=STUD[r.id]={id:r.id,list:[]};if(s.list.some(function(x){return x.at===r.at}))return false;s.list.push(r);s.list.sort(function(a,b){return a.at-b.at});s.last=s.list[s.list.length-1];return true}
 function loadReports(){STUD={};var all=rd(RK,[]);return Promise.all(all.map(function(x){return AB.open(x.c,KEYS.dh).then(clampReport).catch(function(){return null})})).then(function(rs){rs.forEach(function(r){if(r)addReport(r)});renderList()})}
@@ -98,7 +100,7 @@ function nPub(g,s){var D=ND(),cut=Date.now()-90*864e5,ids=Object.keys(D.dec).fil
  Promise.all(ids.map(function(id){var d=D.dec[id];return Promise.all([hid(id),nh(d.n)]).then(function(h){return[d.ok,h]})})).then(function(rs){
   return AB.sign({v:1,t:"n",id:"N"+g,g:g,at:Date.now(),ok:rs.filter(function(x){return x[0]}).map(function(x){return x[1]}),no:rs.filter(function(x){return!x[0]}).map(function(x){return x[1]})},KEYS.sig)}).then(function(code){var box=$("#nOut");box.hidden=false;
   linkOut(box,APP.site+"#p="+code,"names-"+g+".txt","تأیید نام "+GN[g],"✓ تصمیم شما ثبت شد. "+(SRV?"خودش به اپ «"+nm(s)+"» می‌رسد؛ ":"")+"اگر لازم شد، این لینک را برای خود دانش‌آموز بفرستید.");pushFeed(code,box)})}
-function renderList(){renderClass();renderReq();var box=$("#stList");if(!box)return;box.textContent="";var q=($("#q").value||"").trim(),list=studs();
+function renderList(){renderClass();renderReq();if(!$("#v-today").hidden)renderToday();var box=$("#stList");if(!box)return;box.textContent="";var q=($("#q").value||"").trim(),list=studs();
  $$("#gf button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.g===GF)});
  if(!list.length){box.appendChild(el("p","empty card","هنوز کارنامه‌ای نرسیده. وقتی دانش‌آموزها از بخش «آمار» کارنامه بفرستند، اینجا به ترتیب پایه و اسم دیده می‌شوند."));return}
  var names={};list.forEach(function(s){var k=nm(s).trim();names[k]=(names[k]||0)+1});
@@ -109,7 +111,7 @@ function renderList(){renderClass();renderReq();var box=$("#stList");if(!box)ret
    top.appendChild(el("span","pill",sm.acc==null?"–":fa(sm.acc)+"٪"));b.appendChild(top);var bar=el("span","bar"),f=el("span");f.style.width=(sm.tot?Math.round(sm.m/sm.tot*100):0)+"%";bar.appendChild(f);b.appendChild(bar);
    b.appendChild(el("small",null,"یادگرفته "+fa(sm.m)+" از "+fa(sm.tot)+" · "+fa(sm.ses)+" جلسه · آخرین کارنامه "+date(s.last.at)));box.appendChild(b)})})}
 var CH=APP.chapters;function chName(g,c){return(CH[g]||{})[c]||("فصل "+fa(c))}
-function showStudent(id){var s=STUD[id];if(!s)return;var r=s.last,box=el("div","stud");
+function showStudent(id){var s=STUD[id];if(!s)return;var r=s.last,box=el("div","stud");if(dlgDone)dlgDone();
  box.appendChild(el("p","note","پایهٔ "+GN[r.g]+" · آخرین کارنامه "+date(r.at)+" · "+fa(s.list.length)+" کارنامه · کد دستگاه "+s.id.slice(0,6)));
  Object.keys(r.gr).map(Number).sort().forEach(function(g){var x=r.gr[g];box.appendChild(el("b",null,"پایهٔ "+GN[g]+(g!==r.g?" (پایهٔ قبلی)":"")));
   var tb=el("table"),hr=el("tr");["درس","یادگرفته","درست","غلط"].forEach(function(t){hr.appendChild(el("th",null,t))});tb.appendChild(hr);
@@ -118,6 +120,8 @@ function showStudent(id){var s=STUD[id];if(!s)return;var r=s.last,box=el("div","
   if(x.last.length){var ul=el("ul","hist");x.last.slice().reverse().forEach(function(h){var li=el("li");var what=h[1]==="m"?"ترکیبی":h[1]==="r"?"مرور غلط‌ها":chName(g,h[1]);
    li.appendChild(el("span",null,date(h[0])+" · "+what));li.appendChild(el("b",null,fa(h[2])+"/"+fa(h[3])+" · "+mins(h[4])));ul.appendChild(li)});box.appendChild(ul)}});
  if(s.list.length>1){var tr=s.list.map(function(z){var x=z.gr[z.g]||{};return x.ans?Math.round(x.ok/x.ans*100):null}).filter(function(a){return a!=null});if(tr.length>1)box.appendChild(el("p","note","روند درصد درستی: "+tr.map(fa).join(" ← ")+"٪"))}
+ box.insertBefore(actBars(s),box.children[1]);var TT=rd(TK,[]),mine=TT.filter(function(x){return r.sr&&r.sr[x.id]});if(mine.length){box.appendChild(el("b",null,"آزمون‌ها"));mine.forEach(function(x){var v=r.sr[x.id];box.appendChild(el("p","note","📝 "+x.title+": بار اول "+fa(v[0])+" از "+fa(v[1])+(v[4]>1?" · بهترین "+fa(v[3])+" · "+fa(v[4])+" بار":"")))})}
+ var nt=el("textarea","inp");nt.rows=2;nt.maxLength=500;nt.placeholder="یادداشت خصوصی شما دربارهٔ این دانش‌آموز (فقط روی همین دستگاه)";nt.value=rd(NTK,{})[id]||"";nt.addEventListener("input",function(){var N=rd(NTK,{});if(nt.value.trim())N[id]=nt.value;else delete N[id];wr(NTK,N)});box.appendChild(el("b",null,"📒 یادداشت"));box.appendChild(nt);
  dialog("🎓 "+r.n,null,[{label:"بستن",val:0,primary:true},{label:"حذف این دانش‌آموز",val:"del"}],box).then(function(v){if(v!=="del")return;
   dialog("حذف کارنامه‌ها","همهٔ کارنامه‌های «"+r.n+"» از این پنل پاک شود؟",[{label:"بله، حذف",val:1,primary:true},{label:"انصراف",val:0}]).then(function(ok){if(!ok)return;
    var all=rd(RK,[]);Promise.all(all.map(function(x){return AB.open(x.c,KEYS.dh).then(function(z){return z&&z.id===id}).catch(function(){return false})})).then(function(m){wr(RK,all.filter(function(_,i){return!m[i]}));delete STUD[id];renderList()})})})}
@@ -191,15 +195,76 @@ function renderLg(){$$("#lgG button").forEach(function(b){b.setAttribute("aria-p
  if(!rows.length){box.appendChild(el("p","note","هنوز کارنامه‌ای از این پایه نرسیده."));return}
  rows.slice(0,20).forEach(function(x,i){var d=el("div","cr lgr");d.appendChild(el("span","",(["🥇","🥈","🥉"][i]||fa(i+1)+".")+" "+x[0]));d.appendChild(el("span","n",fa(x[1])+" امتیاز"));box.appendChild(d)})}
 function lgPub(){var rows=lgRows(),r=lgRange();if(!rows.length){$("#lgOut").textContent="هنوز کارنامه‌ای از این پایه نرسیده.";return}var id=AB.rand(6);
- Promise.all(rows.slice(0,40).map(function(x){return hid(x[2]).then(function(h){return[shortName(x[0]),x[1],h]})})).then(function(rs){return AB.sign({v:1,t:"l",id:"L"+dk(r[0])+LG,g:LG,s:r[0],e:r[1],at:Date.now(),rows:rs},KEYS.sig)}).then(function(code){var url=APP.site+"#p="+code;
+ Promise.all(rows.slice(0,40).map(function(x){return hid(x[2]).then(function(h){return[shortName(x[0]),x[1],h]})})).then(function(rs){return AB.sign({v:1,t:"l",id:"L"+dk(r[0])+LG,g:LG,s:r[0],e:r[1],at:Date.now(),rows:rs},KEYS.sig)}).then(function(code){var url=APP.site+"#p="+code,H=rd(LK,{});H[LG]=Date.now();wr(LK,H);
   linkOut($("#lgOut"),url,"league-"+LG+"-"+id+".txt","جدول لیگ "+GN[LG],"✓ لینک جدول لیگ "+GN[LG]+" آماده است. در گروه کلاس بفرستید؛ دانش‌آموز با باز کردن لینک (یا چسباندنش در بخش «لیگ» اپ) جدول را می‌بیند.");pushFeed(code,$("#lgOut"))})}
 function renderTs(){$$("#tsG button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.g===TS)});var box=$("#tsL");box.textContent="";
  Object.keys((APP.lessons||{})[TS]||{}).forEach(function(c){var l=el("label","chk"),i=el("input");i.type="checkbox";i.value=c;l.appendChild(i);l.appendChild(el("span","",chName(TS,+c)));box.appendChild(l)})}
 function tsPub(){var cs=$$("#tsL input:checked").map(function(i){return+i.value});if(!cs.length){$("#tsOut").textContent="دست‌کم یک درس را انتخاب کنید.";return}var id=AB.rand(6),title=($("#tsT").value||"").trim()||"آزمون معلم",n=+$("#tsN").value||10;
- AB.sign({v:1,t:"s",id:id,g:TS,cs:cs,n:n,title:title,at:Date.now()},KEYS.sig).then(function(code){var url=APP.site+"#p="+code;
+ AB.sign({v:1,t:"s",id:id,g:TS,cs:cs,n:n,title:title,at:Date.now()},KEYS.sig).then(function(code){var url=APP.site+"#p="+code,H=rd(TK,[]);H.push({id:id,g:TS,title:title,cs:cs,n:n,at:Date.now()});wr(TK,H.slice(-20));renderTsRes();
   linkOut($("#tsOut"),url,"azmoon-"+id+".txt",title,"✓ لینک «"+title+"» ("+GN[TS]+"، "+fa(n)+" سؤال) آماده است. دانش‌آموز با باز کردن لینک، آزمون را در صفحهٔ اول اپ می‌بیند.");pushFeed(code,$("#tsOut"))})}
+/* ---------- «امروز»: what is waiting for the teacher, the class this week, who needs attention, the hardest lessons and questions, messages ---------- */
+var VK2="arabibazi-teacher:visit",MK="arabibazi-teacher:msgs",TK="arabibazi-teacher:tests",LK="arabibazi-teacher:leagues",NTK="arabibazi-teacher:notes",MG=10,PREV=0,BANK={};
+var TPL=["سلام بچه‌ها! چند روزی است تمرین نکرده‌اید. امروز فقط ۱۰ دقیقه عربی‌بازی کنید تا حیوان‌های مزرعه‌تان گرسنه نمانند 🐑","آزمون این هفته از درس … است. تمرین همان درس، رگبار فعل‌ها و «مرور غلط‌ها» را فراموش نکنید 📝","آفرین به همه! این هفته کلاس خیلی خوب تمرین کرد 👏 همین‌طور ادامه بدهید."];
+function keyMs(k){return new Date(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100,12).getTime()}
+function lastAct(s){var d=0;(s.last.day||[]).forEach(function(x){if(x[1]>0&&x[0]>d)d=x[0]});return d?keyMs(d):s.last.at}
+function wkXp(s,off){var a=dk(Date.now()-(off+6)*864e5),b=dk(Date.now()-off*864e5),x=0;(s.last.day||[]).forEach(function(d){if(d[0]>=a&&d[0]<=b)x+=d[1]});return x}
+function ago(ms){return Math.max(0,Math.floor((Date.now()-ms)/864e5))}
+function card(title,cls){var c=el("div","card tbox "+(cls||""));c.appendChild(el("b",null,title));return c}
+function row(ic,text,data){var r=el(data?"button":"div","ti");r.appendChild(el("span","ic",ic));r.appendChild(el("span",null,text));if(data){Object.keys(data).forEach(function(k){r.dataset[k]=data[k]});r.appendChild(el("span","go","‹"))}return r}
+function tsResults(x){var G=studs().filter(function(s){return s.last.g===x.g}),done=[],not=[];G.forEach(function(s){var v=s.last.sr&&s.last.sr[x.id];if(v)done.push([s,v]);else not.push(s)});
+ var avg=done.length?Math.round(done.reduce(function(a,d){return a+(d[1][1]?d[1][0]/d[1][1]:0)},0)/done.length*100):0;return{done:done,not:not,all:G.length,avg:avg}}
+function renderToday(){var box=$("#todo");if(!box||!KEYS)return;var L=studs(),c=card("✅ کارهای امروز","todo");box.textContent="";box.appendChild(c);
+ c.appendChild(el("p","note",new Date().toLocaleDateString("fa-IR",{weekday:"long",day:"numeric",month:"long"})+(PREV?" · آخرین سر زدن: "+date(PREV):"")));var it=[];
+ var nNew=PREV?L.filter(function(s){return s.last.at>PREV}):[];if(nNew.length)it.push(["📬",fa(nNew.length)+" کارنامهٔ تازه از آخرین سر زدن: "+nNew.slice(0,4).map(nm).join("، ")+(nNew.length>4?"…":""),{act:"tab",v:"rep"}]);
+ var D=ND(),nq=L.filter(function(s){var q=s.last.nreq,d=D.dec[s.id];return q&&q!==s.last.n&&!(d&&d.n===q)}).length;if(nq)it.push(["✍️",fa(nq)+" درخواست تغییر نام منتظر تأیید شماست",{act:"tab",v:"rep"}]);
+ var H=rd(LK,{});[10,11,12].forEach(function(g){if(!L.some(function(s){return s.last.g===g}))return;var at=H[g]||0;if(Date.now()-at>14*864e5)it.push(["🏆",at?"دو هفته از جدول لیگ "+GN[g]+" گذشته؛ جدول تازه را منتشر کنید":"جدول لیگ "+GN[g]+" را منتشر کنید تا رقابت شروع شود",{act:"lgGo",g:g}])});
+ rd(TK,[]).slice(-3).reverse().forEach(function(x){var r=tsResults(x);if(r.done.length)it.push(["📝","«"+x.title+"» ("+GN[x.g]+"): "+fa(r.done.length)+" از "+fa(r.all)+" نفر داده‌اند · میانگین بار اول "+fa(r.avg)+"٪",{act:"tab",v:"lg"}])});
+ var idle=L.filter(function(s){return ago(lastAct(s))>=7});if(idle.length)it.push(["😴",fa(idle.length)+" نفر یک هفته یا بیشتر تمرین نکرده‌اند؛ یک پیام یادآوری بفرستید",{act:"msTpl",k:"0"}]);
+ var bk=rd(BK,0);if(!bk||Date.now()-bk>30*864e5)it.push(["🔐",bk?"آخرین پشتیبانِ کلید بیش از یک ماه پیش بوده":"هنوز از کلید معلم پشتیبان نگرفته‌اید",{act:"tab",v:"set"}]);
+ if(!L.length)it.push(["👋","هنوز کارنامه‌ای نرسیده. لینک اپ را در گروه کلاس بگذارید؛ کارنامه‌ها بعد از هر تمرین خودشان می‌رسند.",null]);
+ if(!it.length)c.appendChild(el("p","ok-all","همه‌چیز مرتب است ✓ امروز کاری منتظر شما نیست."));it.forEach(function(x){c.appendChild(row(x[0],x[1],x[2]))});
+ renderWeek(L);renderAttention(L);renderWeak(L);renderMsgList();$$("#msG button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.g===MG)})}
+function renderWeek(L){var box=$("#wk");box.textContent="";if(!L.length)return;var c=card("📈 این هفته در کلاس");box.appendChild(c);
+ [10,11,12].forEach(function(g){var G=L.filter(function(s){return s.last.g===g});if(!G.length)return;var act=G.filter(function(s){return wkXp(s,0)>0}).length,x1=0,x0=0,acc=[];
+  G.forEach(function(s){x1+=wkXp(s,0);x0+=wkXp(s,7);var a=summary(s,g).acc;if(a!=null)acc.push(a)});
+  var w=el("div","wkg");w.appendChild(el("b",null,"پایهٔ "+GN[g]));w.appendChild(el("p","note",fa(act)+" از "+fa(G.length)+" نفر این هفته تمرین کرده‌اند · "+fa(x1)+" امتیاز"+(x0?" ("+(x1>=x0?"▲ ":"▼ ")+fa(Math.abs(Math.round((x1-x0)/x0*100)))+"٪ نسبت به هفتهٔ قبل)":"")+(acc.length?" · میانگین درستی "+fa(Math.round(acc.reduce(function(a,b){return a+b},0)/acc.length))+"٪":"")));
+  var bars=el("div","days");for(var i=6;i>=0;i--){var k=dk(Date.now()-i*864e5),n=G.filter(function(s){return(s.last.day||[]).some(function(d){return d[0]===k&&d[1]>0})}).length,col=el("span"),bi=el("i");bi.style.height=Math.max(4,Math.round(n/G.length*44))+"px";col.appendChild(el("small",null,fa(n)));col.appendChild(bi);col.appendChild(el("small",null,"یدسچپجش".charAt(new Date(Date.now()-i*864e5).getDay())));bars.appendChild(col)}w.appendChild(bars);
+  var top=G.map(function(s){return[s,wkXp(s,0)]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,3);if(top.length)w.appendChild(el("p","stars","⭐ ستاره‌های هفته: "+top.map(function(x,i){return["🥇","🥈","🥉"][i]+" "+nm(x[0])+" ("+fa(x[1])+")"}).join("  ")));c.appendChild(w)})}
+function renderAttention(L){var box=$("#att");box.textContent="";if(!L.length)return;var c=card("🧭 نیاز به توجه"),out=[];
+ L.forEach(function(s){var g=s.last.g,d=ago(lastAct(s)),sm=summary(s,g),x1=wkXp(s,0),x0=wkXp(s,7),wr=(s.last.gr[g]||{}).wr||0,why=[],w=0;
+  if(d>=7){why.push(fa(d)+" روز است تمرین نکرده");w+=d}if(sm.acc!=null&&sm.ans>=20&&sm.acc<50){why.push("درستی "+fa(sm.acc)+"٪");w+=60-sm.acc}
+  if(x0>=100&&x1<x0*.4&&d<7){why.push("این هفته خیلی کم‌کارتر شده");w+=10}if(wr>=25){why.push(fa(wr)+" سؤال غلطِ مرورنشده");w+=wr/5}if(why.length)out.push([w,s,why,d>=7])});
+ out.sort(function(a,b){return b[0]-a[0]});box.appendChild(c);if(!out.length){c.appendChild(el("p","ok-all","همه خوب پیش می‌روند 👏"));return}
+ out.slice(0,10).forEach(function(x){c.appendChild(row(x[3]?"😴":"⚠️",nm(x[1])+" ("+GN[x[1].last.g]+"): "+x[2].join("، "),{act:"stu",id:x[1].id}))});if(out.length>10)c.appendChild(el("p","note","و "+fa(out.length-10)+" نفر دیگر…"))}
+function bank(g){if(BANK[g])return BANK[g];return BANK[g]=fetch("../q"+g+".json",{cache:"force-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(L){var m={};L.forEach(function(q){m[q.id]=q});return m}).catch(function(){delete BANK[g];return{}})}
+function renderWeak(L){var box=$("#weak");box.textContent="";if(!L.length)return;var c=card("🎯 کجا را در کلاس مرور کنیم؟");box.appendChild(c);var any=false;
+ [10,11,12].forEach(function(g){var G=L.filter(function(s){return s.last.g===g&&s.last.gr[g]});if(!G.length)return;var agg={},cnt={};
+  G.forEach(function(s){var x=s.last.gr[g];Object.keys(x.ch).forEach(function(k){if(+k===90)return;var v=x.ch[k],a=agg[k]=agg[k]||[0,0];a[0]+=v[2];a[1]+=v[3]});(x.wq||[]).forEach(function(q){cnt[q]=(cnt[q]||0)+1})});
+  var ws=Object.keys(agg).filter(function(k){return agg[k][0]+agg[k][1]>=20}).map(function(k){return[+k,Math.round(agg[k][0]/(agg[k][0]+agg[k][1])*100),agg[k][0]+agg[k][1]]}).sort(function(a,b){return a[1]-b[1]}).slice(0,3);
+  var hq=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).filter(function(q){return cnt[q]>=(G.length>2?2:1)}).slice(0,6);if(!ws.length&&!hq.length)return;any=true;
+  var w=el("div","wkg");w.appendChild(el("b",null,"پایهٔ "+GN[g]));ws.forEach(function(x){var r=row("📉",chName(g,x[0])+" · درستی کلاس "+fa(x[1])+"٪ ("+fa(x[2])+" جواب)",{act:"tsQuick",g:g,c:x[0]});r.title="ساختن آزمون همین درس";w.appendChild(r)});
+  if(ws.length)w.appendChild(el("p","note","روی هر درس بزنید تا آزمون همان درس ساخته شود."));
+  if(hq.length){w.appendChild(el("p","sub","سؤال‌هایی که بیشتر غلط می‌زنند"));var ql=el("div","hq");w.appendChild(ql);bank(g).then(function(B){hq.forEach(function(id){var q=B[id],d=el("div","hqi");
+    if(q){var sp=String(q.q).split("\n");d.appendChild(el("p",null,sp[0]));if(sp[1]){var a=el("p","ar",sp[1]);a.dir="rtl";d.appendChild(a)}d.appendChild(el("p","ok","✓ "+q.o[q.a]+" · "+chName(g,q.c)))}else d.appendChild(el("p",null,id.indexOf("-teacher-")>0?"یکی از سؤال‌های خودتان":"سؤال "+id));
+    d.appendChild(el("span","pill",fa(cnt[id])+" نفر"));ql.appendChild(d)})})}c.appendChild(w)});if(!any)c.appendChild(el("p","note","هنوز جواب کافی نرسیده؛ چند روز دیگر اینجا می‌بینید کدام درس و کدام سؤال برای کلاس سخت‌تر است."))}
+function msPub(){var tx=$("#msX").value.trim(),ti=$("#msT").value.trim(),u=$("#msU").value,until=u?new Date(u+"T23:59:59").getTime():0,out=$("#msOut");if(tx.length<3){out.textContent="متن پیام را بنویسید.";return}
+ if(until&&until<Date.now()){out.textContent="تاریخ «نمایش تا» گذشته است.";return}var id="M"+AB.rand(6),pk={v:1,t:"m",id:id,g:MG,title:ti.slice(0,60),text:tx.slice(0,600),at:Date.now(),until:until};
+ AB.sign(pk,KEYS.sig).then(function(code){var H=rd(MK,[]);H.push({id:id,g:MG,title:pk.title,text:pk.text,at:pk.at,until:until});wr(MK,H.slice(-30));["msX","msT","msU"].forEach(function(i){$("#"+i).value=""});
+  linkOut(out,APP.site+"#p="+code,"payam-"+id+".txt","پیام معلم","✓ پیام برای پایهٔ "+GN[MG]+" آماده است."+(SRV?"":" لینک را در گروه کلاس بفرستید."));pushFeed(code,out);renderMsgList()})}
+function renderMsgList(){var box=$("#msList");if(!box)return;box.textContent="";var H=rd(MK,[]).slice(-5).reverse();if(!H.length)return;box.appendChild(el("p","sub","پیام‌های فرستاده"));
+ H.forEach(function(m){var G=studs().filter(function(s){return s.last.g===m.g}),seen=G.filter(function(s){return(s.last.ms||[]).indexOf(m.id)>=0}).length,d=el("div","msi");
+  d.appendChild(el("p",null,(m.title?m.title+": ":"")+m.text.slice(0,90)+(m.text.length>90?"…":"")));d.appendChild(el("small",null,GN[m.g]+" · "+date(m.at)+(m.until?" · تا "+date(m.until):"")+" · 👁 "+fa(seen)+" از "+fa(G.length)+" نفر دیده‌اند"));box.appendChild(d)})}
+function renderTsRes(){var box=$("#tsRes");if(!box)return;box.textContent="";var T=rd(TK,[]).slice().reverse();if(!T.length)return;var c=card("📊 نتیجهٔ آزمون‌ها");box.appendChild(c);
+ c.appendChild(el("p","note","نتیجه همراه کارنامه‌ها می‌رسد؛ «بار اول» نمرهٔ اولین بار است و «بهترین» اگر دوباره داده باشد."));
+ T.slice(0,8).forEach(function(x){var r=tsResults(x),dt=el("details","tsr"),sm=el("summary");sm.textContent=x.title+" · "+GN[x.g]+" · "+date(x.at)+" — "+fa(r.done.length)+" از "+fa(r.all)+" نفر"+(r.done.length?" · میانگین "+fa(r.avg)+"٪":"");dt.appendChild(sm);
+  if(r.done.length){var tb=el("table"),hr=el("tr");["نام","بار اول","بهترین","دفعه‌ها"].forEach(function(h){hr.appendChild(el("th",null,h))});tb.appendChild(hr);
+   r.done.sort(function(a,b){return b[1][0]/b[1][1]-a[1][0]/a[1][1]}).forEach(function(d){var tr=el("tr");[nm(d[0]),fa(d[1][0])+" از "+fa(d[1][1]),fa(d[1][3]),fa(d[1][4])].forEach(function(v){tr.appendChild(el("td",null,v))});tb.appendChild(tr)});dt.appendChild(tb)}
+  if(r.not.length)dt.appendChild(el("p","note","هنوز نداده‌اند: "+r.not.map(nm).join("، ")));c.appendChild(dt)})}
+function actBars(s){var w=el("div","days me"),mx=1,ds=[];for(var i=13;i>=0;i--){var k=dk(Date.now()-i*864e5),v=0;(s.last.day||[]).forEach(function(d){if(d[0]===k)v=d[1]});ds.push(v);if(v>mx)mx=v}
+ ds.forEach(function(v){var col=el("span"),bi=el("i");bi.style.height=Math.max(3,Math.round(v/mx*36))+"px";if(!v)bi.className="z";col.appendChild(bi);w.appendChild(col)});
+ var o=el("div"),dd=ago(lastAct(s));o.appendChild(el("p","note","امتیاز دو هفتهٔ اخیر · آخرین تمرین: "+(dd?fa(dd)+" روز پیش":"امروز")));o.appendChild(w);return o}
 /* ---------- tabs and actions ---------- */
-function tab(v){["rep","qs","lg","set"].forEach(function(x){$("#v-"+x).hidden=x!==v});if(v==="lg"){renderLg();renderTs()}$$(".tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});if(v==="qs"){setEG(EG);renderDrafts()}if(v==="rep")renderList()}
+function tab(v){["today","rep","qs","lg","set"].forEach(function(x){$("#v-"+x).hidden=x!==v});if(v==="today")renderToday();if(v==="lg"){renderLg();renderTs();renderTsRes()}$$(".tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});if(v==="qs"){setEG(EG);renderDrafts()}if(v==="rep")renderList()}
 document.addEventListener("click",function(ev){var b=ev.target.closest("[data-act]");if(!b)return;var a=b.dataset.act;switch(a){
  case"create":var p1=$("#p1").value,p2=$("#p2").value,w=strong(p1);if(w)return msg("setupMsg",w);if(p1!==p2)return msg("setupMsg","دو رمز یکی نیستند.");
   msg("setupMsg","در حال ساختن کلید…",true);makeVault(p1).then(function(x){VAULT=x.vault;wr(VK,VAULT);return importPriv(x.priv)}).then(function(k){KEYS=k;$("#p1").value="";$("#p2").value="";$("#bk").textContent=backupCode();show("s-backup")}).catch(function(){msg("setupMsg","این مرورگر کلید نساخت؛ مرورگر را به‌روز کنید.")});break;
@@ -217,6 +282,10 @@ document.addEventListener("click",function(ev){var b=ev.target.closest("[data-ac
   case"nBlock":var D1=ND();D1.bl[b.dataset.id]=1;wr(NK,D1);renderList();break;case"nUnblock":var D2=ND();D2.bl={};wr(NK,D2);renderList();break;case"nDupOk":var D3=ND();D3.dupOk[b.dataset.k]=1;wr(NK,D3);renderList();break;
  case"lgG":LG=+b.dataset.g;renderLg();break;case"lgPub":lgPub();break;case"tsG":TS=+b.dataset.g;renderTs();break;case"tsPub":tsPub();break;
  case"stu":showStudent(b.dataset.id);break;
+ case"msG":MG=+b.dataset.g;$$("#msG button").forEach(function(x){x.setAttribute("aria-pressed",+x.dataset.g===MG)});break;case"msPub":msPub();break;
+ case"msTpl":if($("#v-today").hidden)tab("today");$("#msX").value=TPL[+b.dataset.k]||"";$("#msgBox").scrollIntoView({block:"start",behavior:"smooth"});$("#msX").focus({preventScroll:true});break;
+ case"lgGo":LG=+b.dataset.g;tab("lg");break;
+ case"tsQuick":TS=+b.dataset.g;tab("lg");$$("#tsL input").forEach(function(i){i.checked=+i.value===+b.dataset.c});$("#tsT").value="مرور "+chName(TS,+b.dataset.c).replace(/^[^:]*:\s*/,"");$("#tsL").scrollIntoView({block:"center",behavior:"smooth"});break;
  case"import":var cs=codesIn($("#imp").value);if(!cs.length){msg("impMsg","لینک کارنامه‌ای پیدا نشد.");break}importCodes(cs).then(function(r){$("#imp").value="";toastImport(r)});break;
  case"csv":csv();break;
  case"eg":setEG(+b.dataset.g);break;

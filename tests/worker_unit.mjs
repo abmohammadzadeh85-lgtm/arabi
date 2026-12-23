@@ -61,6 +61,9 @@ ok((await kv.get("fi","json")).filter(x=>x.id==="L410").length===1,"…and keeps
 for(let i=1;i<=10;i++)await call("POST","/f",{c:await sign({v:1,t:"s",id:"S"+i,g:11,cs:[1],n:10,title:"آزمون "+i})});
 ok((await kv.get("fi","json")).filter(x=>x.t==="s").length===8,"the newest 8 tests of a grade are kept");
 ok((await kv.get("fi","json")).filter(x=>x.t==="p").length===2,"question packs are all kept");
+for(let i=1;i<=6;i++){await sleep(2);ok((await call("POST","/f",{c:await sign({v:1,t:"m",id:"M"+i+"x",g:10,title:"پیام",text:"فردا آزمون داریم "+i})})).s===200,"teacher message "+i)}
+ok((await kv.get("fi","json")).filter(x=>x.t==="m").length===4,"the newest 4 teacher messages of a grade are kept");
+ok((await call("POST","/f",{c:await sign({v:1,t:"x",id:"X1",g:10})})).s===400,"feed: unknown pack type → refused");
 // a pack just listed but not readable yet stops the page instead of being skipped
 await sleep(3);const P3=await sign({v:1,t:"p",id:"pk3",qs:[{g:12}]});await call("POST","/f",{c:P3});kv.hide.add("f:pk3");
 const s12=(await feed(12)).s;let r2=(await call("GET","/f?g=12&since="+s12)).j;ok(r2.items.length===0&&r2.more,"a fresh pack not readable here yet is not skipped");kv.hide.delete("f:pk3");

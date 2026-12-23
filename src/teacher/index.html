@@ -53,8 +53,26 @@
   <details><summary>دستگاه یا مرورگر عوض شده؟ بازگردانی از کد پشتیبان</summary><div class="restore"></div></details>
  </div></section>
  <section id="s-dash" hidden>
-  <div class="seg tabs"><button data-act="tab" data-v="rep">کارنامه‌ها</button><button data-act="tab" data-v="qs">سؤال‌ها</button><button data-act="tab" data-v="lg">لیگ و آزمون</button><button data-act="tab" data-v="set">تنظیمات</button></div>
-  <div id="v-rep" class="tv">
+  <div class="seg tabs"><button data-act="tab" data-v="today">امروز</button><button data-act="tab" data-v="rep">کارنامه‌ها</button><button data-act="tab" data-v="qs">سؤال‌ها</button><button data-act="tab" data-v="lg">لیگ و آزمون</button><button data-act="tab" data-v="set">تنظیمات</button></div>
+  <div id="v-today" class="tv">
+   <div id="todo"></div>
+   <div class="card tbox" id="msgBox">
+    <b>📣 پیام به کلاس</b>
+    <p class="note">پیامی کوتاه برای همهٔ دانش‌آموزهای یک پایه. در صفحهٔ اول اپشان می‌ماند تا «دیدم» بزنند، و از کارنامه‌ها می‌بینید چند نفر دیده‌اند.</p>
+    <div class="seg" id="msG"><button data-act="msG" data-g="10">دهم</button><button data-act="msG" data-g="11">یازدهم</button><button data-act="msG" data-g="12">دوازدهم</button></div>
+    <div class="tpls"><button class="pill" data-act="msTpl" data-k="0">😴 یادآوری تمرین</button><button class="pill" data-act="msTpl" data-k="1">📝 آزمون نزدیک است</button><button class="pill" data-act="msTpl" data-k="2">👏 آفرین به کلاس</button></div>
+    <label class="fl">عنوان (اختیاری)<input class="inp" id="msT" maxlength="60" placeholder="مثلاً: آزمون شنبه"></label>
+    <label class="fl">متن پیام<textarea class="inp" id="msX" rows="3" maxlength="600" placeholder="مثلاً: شنبه از درس ۳ و ۴ آزمون داریم؛ رگبار فعل‌ها را تمرین کنید."></textarea></label>
+    <label class="fl">نمایش تا (اختیاری)<input class="inp" id="msU" type="date"></label>
+    <button class="btn wide" data-act="msPub">فرستادن پیام</button>
+    <div id="msOut"></div>
+    <div id="msList"></div>
+   </div>
+   <div id="wk"></div>
+   <div id="att"></div>
+   <div id="weak"></div>
+  </div>
+  <div id="v-rep" class="tv" hidden>
    <div class="card tbox">
     <b>کارنامه‌ها</b>
     <button class="btn wide" data-act="pull" hidden>🔄 دریافت کارنامه‌های تازه</button>
@@ -91,6 +109,7 @@
     <button class="btn wide" data-act="tsPub">ساختن لینک آزمون</button>
     <div id="tsOut"></div>
    </div>
+   <div id="tsRes"></div>
   </div>
   <div id="v-qs" class="tv" hidden>
    <div class="card tbox" id="ed">

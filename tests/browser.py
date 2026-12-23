@@ -18,7 +18,7 @@ with sync_playwright() as p:
     pg.mouse.click(195,420);pg.wait_for_timeout(500);R["intro_tap_does_not_skip"]=pg.is_visible("#intro")
     pg.wait_for_selector("#intro",state="hidden",timeout=6000);R["intro_ms"]=pg.evaluate("window.__introMs")
     pg.click('[data-act="pickGrade"][data-g="10"]');pg.wait_for_timeout(300);R["name_needed_before_grade"]=pg.is_visible("#pick")
-    pg.fill("#nm","تست");pg.click('[data-act="pickGrade"][data-g="10"]');pg.wait_for_selector("#tour:not([hidden])",timeout=4000)
+    pg.fill("#nm","تست");pg.click('[data-act="pickGrade"][data-g="10"]');pg.wait_for_selector("#look:not([hidden])",timeout=4000);R["look_picker_after_grade"]=pg.locator("#look .lk").count()==3;pg.click('[data-act="lookGo"]');pg.wait_for_selector("#tour:not([hidden])",timeout=4000)
     steps=1
     while pg.is_visible("#tour"):
         pg.click('#tour [data-act="tourNext"]');pg.wait_for_timeout(450);steps+=1

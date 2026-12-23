@@ -34,3 +34,15 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink-di
 .chks{display:grid;gap:6px;margin:8px 0}.chks .chk{display:flex;gap:8px;align-items:center;font-size:14px}
 
 .nrq{margin:10px 0;padding:12px}.nrq.warn{border:1px solid #F59E0B}.nrq p{margin:0 0 8px}.nrq .dv{align-items:center;margin:6px 0}.nrq .dv span{font-size:13px}
+.tabs{grid-auto-columns:minmax(0,1fr)}.tabs button{font-size:13.5px;padding-inline:4px}
+.ti{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent);text-align:start;color:var(--ink);font-size:14px;line-height:1.7}
+button.ti:active{transform:scale(.99)}.ti .ic{font-size:20px;flex:none}.ti span:nth-child(2){flex:1}.ti .go{flex:none;color:var(--ink-dim);font-size:18px}
+.ok-all{margin:0;font-weight:700;color:var(--ok)}.sub{margin:6px 0 0;font-weight:800;font-size:14px}
+.wkg{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.wkg:first-of-type{border-top:0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:84px}.days span{display:grid;justify-items:center;align-content:end;gap:3px}.days i{display:block;width:70%;max-width:26px;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--sage),var(--gold))}.days small{font-size:11px;color:var(--ink-dim)}
+.days.me{grid-template-columns:repeat(14,1fr);height:44px;gap:3px}.days.me i{width:100%}.days.me i.z{background:var(--line)}
+.stars{margin:0;font-size:13.5px;font-weight:700}
+.hq{display:grid;gap:8px}.hqi{position:relative;padding:10px 12px;border-radius:12px;border:1px solid var(--line);display:grid;gap:2px}.hqi p{margin:0;font-size:14px;padding-inline-end:58px}.hqi .ar{font-family:Vazirmatn,system-ui,sans-serif;font-size:19px}.hqi .ok{color:var(--ok);font-size:13px;font-weight:700}.hqi .pill{position:absolute;top:10px;inset-inline-end:10px}
+.tpls{display:flex;flex-wrap:wrap;gap:6px}.tpls .pill{border:1px solid var(--line);cursor:pointer;font-size:13px;padding:4px 10px}
+.msi{padding:8px 0;border-top:1px dashed var(--line)}.msi p{margin:0;font-size:14px}.msi small{color:var(--ink-dim);font-size:12.5px}
+.tsr{border-top:1px solid var(--line);padding:8px 0}.tsr summary{font-size:14px;color:var(--ink)}.tsr table{width:100%;font-size:13px;margin:8px 0}

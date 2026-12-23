@@ -1,11 +1,62 @@
 [
- {"v":"2.2.1",
-  "fa":["از این به بعد هر نسخهٔ تازه همین‌جا می‌گوید چه چیزی عوض شده. این فهرست همیشه در تنظیمات، زیر شمارهٔ نسخه، هم هست."],
-  "en":["From now on every new version tells you here what changed. You can always open this list in Settings, under the version number."]},
- {"v":"2.2.0",
-  "fa":["🎨 سه پوستهٔ تازه: «واحهٔ صحرا»، «سایبر عربی» و «پادشاهی واحه» (تنظیمات ← پوسته).","🗺️ در این سه پوسته، مسیر درس‌ها یک نقشهٔ ماجراجویی است، با «صندوق جایزه» که اشتباه‌هایت را مرور می‌کند.","🏡 مزرعهٔ هر پوسته صحنهٔ خودش را دارد؛ دکمهٔ «درس بخوان و دانه جمع کن» هم زیر حیوان‌هاست.","🪜 چالش روزانه پله دارد: هر ۲۴ XP امروز یک پله، تا ۱۲۰."],
-  "en":["🎨 Three new themes: Desert Oasis, Neo-Arabian Cyber and Oasis Kingdom (Settings → Theme).","🗺️ In these themes the lesson path is an adventure map, with a bonus chest that reviews your mistakes.","🏡 Each theme has its own farm scene, and a “Practise to collect feed” button under the animals.","🪜 The daily challenge has steps: one for every 24 XP today, up to 120."]},
- {"v":"2.1.0",
-  "fa":["⚡ رگبار فعل‌ها: ۱۰ سؤال فعل، هر کدام ۵ ثانیه؛ هر ثانیه‌ای که زودتر جواب درست بدهی، دانهٔ مزرعه است.","⚽ دوئل فوتبال ۱۱ در برابر ۱۱، با کامپیوتر یا دو نفره روی یک گوشی؛ انرژی‌ات تمام شد، با سؤال شارژ کن.","🏆 لیگ: منطقهٔ مدال و منطقهٔ خطر، فلش بالا و پایین رفتن و تخمین زندهٔ رتبه؛ نشان‌هایت در «من».","🐄 حیوان‌های مزرعه اگر چند روز گرسنه بمانند بیمار می‌شوند و ممکن است بمیرند؛ با دانه دوباره می‌خری‌شان.","🔒 نامت بعد از اولین کارنامه قفل می‌شود و تغییرش با تأیید معلم است."],
-  "en":["⚡ Verb Blitz: 10 verb questions, 5 seconds each; every second you save on a right answer is farm feed.","⚽ Football duel, 11 v 11, against the computer or two players on one phone; out of energy? recharge with questions.","🏆 League: medal and danger zones, up/down arrows and a live rank estimate; your badges are in “Me”.","🐄 Farm animals get sick if left hungry for days, and can die; you can buy them back with feed.","🔒 Your name locks after your first report card; changing it needs your teacher’s approval."]}
+ {
+  "v": "2.3.0",
+  "fa": [
+   "🎨 ظاهر تازه: سه طرح «واحهٔ صحرا»، «سایبر عربی» و «پادشاهی واحه» حالا ظاهر اصلی‌اند و چیدمان صفحه‌ها هم عوض شده (سربرگ با امتیاز، کاشی‌های بازی، کارت مزرعه). تم‌های قبلی در تنظیمات زیر «کلاسیک» هستند.",
+   "⚡ رگبار فعل‌ها با درس خواندن باز می‌شود: هر تمرین درس که تمام کنی، رگباری‌ات ۳ بار شارژ می‌شود.",
+   "⚽ سؤال‌های شارژ فوتبال وقت دارند: هر سؤال ۷ ثانیه.",
+   "🎁 بعد از هر تمرین جایزه‌ات را خودت انتخاب می‌کنی: علوفه (گوسفند، گاو، اسب)، دانه (مرغ، طاووس)، ماهی (گربه) یا چوب. ارتقای انبار حالا با چوب است.",
+   "📣 پیام‌های معلم حالا در صفحهٔ اول اپ می‌آیند.",
+   "🌾 علوفه‌ای که داشتی بین علوفه، دانه، ماهی و چوب تقسیم شد."
+  ],
+  "en": [
+   "🎨 New look: the Desert Oasis, Neo-Arabian Cyber and Oasis Kingdom designs are now the main looks, with new screen layouts (header with XP, game tiles, farm cards). The older themes are under “Classic” in Settings.",
+   "⚡ Verb Blitz opens by studying: every lesson practice you finish charges your blitz 3 times.",
+   "⚽ Football recharge questions are timed: 7 seconds each.",
+   "🎁 After each practice you pick your reward: hay (sheep, cow, horse), grain (hen, peacock), fish (cat) or wood. The barn upgrade now takes wood.",
+   "📣 Your teacher's messages now show on the home screen.",
+   "🌾 The feed you had was split into hay, grain, fish and wood."
+  ]
+ },
+ {
+  "v": "2.2.1",
+  "fa": [
+   "از این به بعد هر نسخهٔ تازه همین‌جا می‌گوید چه چیزی عوض شده. این فهرست همیشه در تنظیمات، زیر شمارهٔ نسخه، هم هست."
+  ],
+  "en": [
+   "From now on every new version tells you here what changed. You can always open this list in Settings, under the version number."
+  ]
+ },
+ {
+  "v": "2.2.0",
+  "fa": [
+   "🎨 سه پوستهٔ تازه: «واحهٔ صحرا»، «سایبر عربی» و «پادشاهی واحه» (تنظیمات ← پوسته).",
+   "🗺️ در این سه پوسته، مسیر درس‌ها یک نقشهٔ ماجراجویی است، با «صندوق جایزه» که اشتباه‌هایت را مرور می‌کند.",
+   "🏡 مزرعهٔ هر پوسته صحنهٔ خودش را دارد؛ دکمهٔ «درس بخوان و دانه جمع کن» هم زیر حیوان‌هاست.",
+   "🪜 چالش روزانه پله دارد: هر ۲۴ XP امروز یک پله، تا ۱۲۰."
+  ],
+  "en": [
+   "🎨 Three new themes: Desert Oasis, Neo-Arabian Cyber and Oasis Kingdom (Settings → Theme).",
+   "🗺️ In these themes the lesson path is an adventure map, with a bonus chest that reviews your mistakes.",
+   "🏡 Each theme has its own farm scene, and a “Practise to collect feed” button under the animals.",
+   "🪜 The daily challenge has steps: one for every 24 XP today, up to 120."
+  ]
+ },
+ {
+  "v": "2.1.0",
+  "fa": [
+   "⚡ رگبار فعل‌ها: ۱۰ سؤال فعل، هر کدام ۵ ثانیه؛ هر ثانیه‌ای که زودتر جواب درست بدهی، دانهٔ مزرعه است.",
+   "⚽ دوئل فوتبال ۱۱ در برابر ۱۱، با کامپیوتر یا دو نفره روی یک گوشی؛ انرژی‌ات تمام شد، با سؤال شارژ کن.",
+   "🏆 لیگ: منطقهٔ مدال و منطقهٔ خطر، فلش بالا و پایین رفتن و تخمین زندهٔ رتبه؛ نشان‌هایت در «من».",
+   "🐄 حیوان‌های مزرعه اگر چند روز گرسنه بمانند بیمار می‌شوند و ممکن است بمیرند؛ با دانه دوباره می‌خری‌شان.",
+   "🔒 نامت بعد از اولین کارنامه قفل می‌شود و تغییرش با تأیید معلم است."
+  ],
+  "en": [
+   "⚡ Verb Blitz: 10 verb questions, 5 seconds each; every second you save on a right answer is farm feed.",
+   "⚽ Football duel, 11 v 11, against the computer or two players on one phone; out of energy? recharge with questions.",
+   "🏆 League: medal and danger zones, up/down arrows and a live rank estimate; your badges are in “Me”.",
+   "🐄 Farm animals get sick if left hungry for days, and can die; you can buy them back with feed.",
+   "🔒 Your name locks after your first report card; changing it needs your teacher’s approval."
+  ]
+ }
 ]

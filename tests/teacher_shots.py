@@ -31,7 +31,7 @@ with sync_playwright() as p:
         sp.click('#result [data-act="sendReport"]');sp.wait_for_selector("#dlg:not([hidden]) code",timeout=15000)
         if name=="زهرا احمدی":sp.screenshot(path="/tmp/s2_link.png")
         links.append(sp.inner_text("#dlg code"));S.close()
-    tp.fill("#imp","\n".join("گزارش "+str(i)+": "+l for i,l in enumerate(links)));tp.click('[data-act="import"]');tp.wait_for_timeout(2500)
+    tp.click('[data-act="tab"][data-v="rep"]');tp.fill("#imp","\n".join("گزارش "+str(i)+": "+l for i,l in enumerate(links)));tp.click('[data-act="import"]');tp.wait_for_timeout(2500)
     R={"import_msg":tp.inner_text("#impMsg"),"students":tp.locator('#stList [data-act="stu"]').count()}
     tp.screenshot(path="/tmp/t4_dash.png",full_page=True)
     tp.click('[data-act="gf"][data-g="11"]');tp.wait_for_timeout(300);R["only11"]=tp.locator('#stList [data-act="stu"]').count()

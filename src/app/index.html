@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="{{THEME}}" data-light="{{LIGHT}}">
+<html lang="fa" dir="rtl" class="adv" data-theme="{{THEME}}" data-light="{{LIGHT}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,19 +23,28 @@
  <label class="namebox" id="nb"><span aria-hidden="true">🧑‍🎓</span><input id="nm" maxlength="40" autocomplete="name" data-i18n-ph="namePh"></label>
  <div class="gcards"></div>
 </section>
+<section id="look" hidden>
+ <h1 data-i18n="lookT"></h1>
+ <p data-i18n="lookSub"></p>
+ <div class="lks" id="lks"></div>
+ <button class="btn wide" data-act="lookGo" data-i18n="lookGo"></button>
+ <p class="note" data-i18n="lookNote"></p>
+</section>
 <div id="main" hidden>
  <header class="hdr">
   <button class="avatar" id="ava" data-act="tab" data-v="me" data-i18n-aria="me"></button>
-  <div class="hwho"><b id="hName"></b><button class="badge" id="gradeBadge" data-act="grade"><span></span></button></div>
+  <div class="hwho"><b id="hName" data-i18n="app"></b><button class="badge" id="gradeBadge" data-act="grade"><span></span></button></div>
+  <button class="xpp" id="xpP" data-act="tab" data-v="league"><i aria-hidden="true"></i><b></b></button>
   <button class="stk" id="stk" data-act="tab" data-v="league"><span class="fl" aria-hidden="true"></span><b></b></button>
   <button class="icon" data-act="settings" data-i18n-aria="settings">⚙</button>
  </header>
  <div class="card tip" id="tip" hidden><p data-i18n="iosTip"></p><button class="icon" data-act="tipClose" data-i18n-aria="close">✕</button></div>
  <main id="views" class="wrap">
   <section class="view" id="v-home">
+   <div id="tmsg"></div>
    <div class="glass hero" id="cont"></div>
+   <div class="games"><button class="glass game gf" data-act="duel"><span class="gi" aria-hidden="true"><svg viewBox="0 0 64 44"><path class="net" d="M4 40V6h56v34M4 14h56M4 22h56M4 30h56M13 6v34M22 6v34M31 6v34M40 6v34M49 6v34"/><path class="post" d="M4 41V5h56v36"/><circle class="ball" cx="44" cy="33" r="9"/><path class="pent" d="m44 28 4 3-1.5 4.6h-5L40 31z"/></svg></span><b data-i18n="duel"></b><small data-i18n="duelSub"></small></button><button class="glass game gb" data-act="blitz" id="gBz"><span class="gi" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="bolt" d="M28 2 8 27h13l-4 19 23-27H27z"/></svg></span><b data-i18n="blitz"></b><small id="bzSub"></small><span class="chg" id="bzChg"></span></button></div>
    <button class="glass daily" id="daily" data-act="start" data-m="mixed"></button>
-   <div class="games"><button class="glass game gb" data-act="blitz"><span class="gi" aria-hidden="true">⚡</span><b data-i18n="blitz"></b><small data-i18n="blitzSub"></small></button><button class="glass game gf" data-act="duel"><span class="gi" aria-hidden="true">⚽</span><b data-i18n="duel"></b><small data-i18n="duelSub"></small></button></div>
    <div class="sect"><h3 data-i18n="lessons"></h3><button class="lnk" data-act="tab" data-v="path" data-i18n="seeAll"></button></div>
    <div class="lrow" id="lrow"></div>
    <div class="minis" id="minis"></div>
@@ -72,6 +81,7 @@
   <svg class="ring" id="rR" viewBox="0 0 160 160" aria-hidden="true"><circle class="bgc" cx="80" cy="80" r="64" fill="none" stroke-width="12"/><circle class="fg" cx="80" cy="80" r="64" fill="none" stroke-width="12" stroke-linecap="round" transform="rotate(-90 80 80)"/><text x="80" y="92" text-anchor="middle"></text></svg>
   <div class="stats3"><div class="card stat ok"><b id="rOk"></b><small data-i18n="ok"></small></div><div class="card stat bad"><b id="rBad"></b><small data-i18n="bad"></small></div><div class="card stat"><b id="rT"></b><small data-i18n="time"></small></div></div>
   <div class="xpb" id="rXP"></div>
+  <div class="rwd" id="rRw" hidden></div>
  </div>
  <h3 class="sect" data-i18n="answers"></h3>
  <div class="revl" id="rList"></div>

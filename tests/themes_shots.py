@@ -1,10 +1,11 @@
 import json
+import _ver  # noqa: F401  (seeded students have seen this version's news)
 from playwright.sync_api import sync_playwright
 from PIL import Image
 T=list(json.load(open('src/themes.json')).keys());shots=[]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
-    c=b.new_context(viewport={"width":390,"height":844},device_scale_factor=1,is_mobile=True,has_touch=True,reduced_motion="reduce");c.add_init_script("if(!localStorage.getItem('arabibazi:state'))localStorage.setItem('arabibazi:state',JSON.stringify({name:'تست',ui:{intro:1,tour:1,qtip:1}}))");pg=c.new_page()
+    c=b.new_context(viewport={"width":390,"height":844},device_scale_factor=1,is_mobile=True,has_touch=True,reduced_motion="reduce");c.add_init_script("if(!localStorage.getItem('arabibazi:state'))localStorage.setItem('arabibazi:state',JSON.stringify({name:'تست',seenVer:'__VER__',ui:{intro:1,tour:1,qtip:1}}))");pg=c.new_page()
     pg.goto("http://localhost:8765/");pg.click('[data-act="pickGrade"][data-g="12"]');pg.wait_for_timeout(700)
     for th in T:
         pg.evaluate(f"document.documentElement.dataset.theme='{th}';document.documentElement.dataset.light=APP.themes['{th}'][4]?'1':'0'")

@@ -1,6 +1,7 @@
 # Version 2.1 features in a real browser: verb blitz, football duel, farm loss, league zones, badges, name lock.
 #   python3 tests/v21_test.py   (site served from /tmp/site on :8765)
 import json
+import _ver  # noqa: F401  (seeded students have seen this version's news)
 from playwright.sync_api import sync_playwright
 import time
 URL="http://localhost:8765/";R={}
@@ -11,7 +12,7 @@ def until(pg,js,timeout=6000):   # the page's CSP forbids wait_for_function, so 
         pg.wait_for_timeout(100)
     raise SystemExit("timeout: "+js)
 def seed(extra=""):
-    return "try{if(!localStorage.getItem('arabibazi:state')){var s={name:'سارا مرادی',grade:%s,ui:{intro:1,tour:1,qtip:1}};%s;localStorage.setItem('arabibazi:state',JSON.stringify(s))}}catch(e){}"
+    return "try{if(!localStorage.getItem('arabibazi:state')){var s={name:'سارا مرادی',grade:%s,seenVer:'__VER__',ui:{intro:1,tour:1,qtip:1}};%s;localStorage.setItem('arabibazi:state',JSON.stringify(s))}}catch(e){}"
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"]);errs=[]
     def page(grade=10,extra=""):

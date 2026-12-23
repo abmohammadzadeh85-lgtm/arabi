@@ -1,8 +1,9 @@
 # Browser tests in Chromium (mobile size): grade switch, separate data, offline, update flow, throttled speed, manifest.
 import json,subprocess,shutil,re,time
+import _ver  # noqa: F401  (seeded students have seen this version's news)
 from playwright.sync_api import sync_playwright
 URL="http://localhost:8765/";SITE="/tmp/site";R={}
-SEEN="if(!localStorage.getItem('arabibazi:state'))localStorage.setItem('arabibazi:state',JSON.stringify({name:'تست',ui:{intro:1,tour:1,qtip:1}}))"
+SEEN="if(!localStorage.getItem('arabibazi:state'))localStorage.setItem('arabibazi:state',JSON.stringify({name:'تست',seenVer:'__VER__',ui:{intro:1,tour:1,qtip:1}}))"
 def mobile(b,fresh=False,**kw):
     c=b.new_context(viewport={"width":390,"height":844},device_scale_factor=2,is_mobile=True,has_touch=True,**kw)
     if not fresh:c.add_init_script(SEEN)   # returning student: name saved, tour already seen

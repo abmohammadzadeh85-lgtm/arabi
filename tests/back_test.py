@@ -1,8 +1,9 @@
 # Back button / back swipe closes the top layer (sheet, dialog, quiz, other tab) instead of leaving the app.
 import json
+import _ver  # noqa: F401  (seeded students have seen this version's news)
 from playwright.sync_api import sync_playwright
 URL="http://localhost:8765/";R={}
-SEEN="if(!localStorage.getItem('arabibazi:state'))localStorage.setItem('arabibazi:state',JSON.stringify({name:'تست',grade:11,ui:{intro:1,tour:1,qtip:1}}))"
+SEEN="if(!localStorage.getItem('arabibazi:state'))localStorage.setItem('arabibazi:state',JSON.stringify({name:'تست',grade:11,seenVer:'__VER__',ui:{intro:1,tour:1,qtip:1}}))"
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
     c=b.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True);c.add_init_script(SEEN);pg=c.new_page();errs=[];pg.on("pageerror",lambda e:errs.append(str(e)))

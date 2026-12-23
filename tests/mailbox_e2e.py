@@ -2,6 +2,7 @@
 # report cards reach the teacher's panel by themselves (spaced out to save the free server's writes);
 # questions, the league table and tests reach the students by themselves.   python3 tests/mailbox_e2e.py
 import json,os,subprocess,time,atexit,shutil,signal,urllib.request
+import _ver  # noqa: F401  (seeded students have seen this version's news)
 from playwright.sync_api import sync_playwright
 URL="http://localhost:8765/";SRV="http://localhost:8787/";WR=os.environ.get("WRANGLER","/tmp/wr4/node_modules/.bin/wrangler");R={};DEV=[None]
 _REAL=open("src/teacher.json").read() if os.path.exists("src/teacher.json") else None
@@ -29,7 +30,7 @@ def worker(sig):
         except Exception: pass
     raise SystemExit("worker did not start")
 def get(path): return json.loads(urllib.request.urlopen(SRV+path,timeout=5).read())
-SEEN=lambda n:"if(!localStorage.getItem('arabibazi:state'))localStorage.setItem('arabibazi:state',JSON.stringify({name:%s,grade:11,ui:{intro:1,tour:1,qtip:1}}))"%json.dumps(n)
+SEEN=lambda n:"if(!localStorage.getItem('arabibazi:state'))localStorage.setItem('arabibazi:state',JSON.stringify({name:%s,grade:11,seenVer:'__VER__',ui:{intro:1,tour:1,qtip:1}}))"%json.dumps(n)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"]);errs=[]
     T=b.new_context(viewport={"width":390,"height":844});tp=T.new_page();tp.on("pageerror",lambda e:errs.append("T:"+str(e)))

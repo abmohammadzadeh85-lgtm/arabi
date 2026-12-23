@@ -67,6 +67,7 @@ rm("dist");mk("dist/pwa/icons");mk("dist/pwa/fonts");
 fs.writeFileSync("dist/standalone.html",page("standalone"));
 function webapp(dir,target){mk(dir+"/icons");mk(dir+"/fonts");fs.writeFileSync(dir+"/index.html",page(target));
  for(const g of [10,11,12])fs.writeFileSync(`${dir}/q${g}.json`,JSON.stringify(banks[g]));
+ fs.writeFileSync(`${dir}/news.json`,JSON.stringify(JSON.parse(rd("src/news.json"))));
  for(const f of fs.readdirSync("src/icons"))fs.copyFileSync("src/icons/"+f,`${dir}/icons/${f}`);
  for(const f of fs.readdirSync("src/fonts"))fs.copyFileSync("src/fonts/"+f,`${dir}/fonts/${f}`);
  fs.writeFileSync(dir+"/manifest.webmanifest",JSON.stringify({name:"عربی‌بازی — تمرین قواعد عربی",short_name:"عربی‌بازی",id:"./",start_url:"./",scope:"./",display:"standalone",lang:"fa",dir:"rtl",theme_color:THEMES[DEF].bg,background_color:THEMES[DEF].bg,

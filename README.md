@@ -13,6 +13,7 @@ python3 tests/back_test.py          # back button / back swipe closes the top la
 (cd tools/min && npm ci)            # once: terser + csso, used by the build to shrink script and styles
 MAILBOX=off node build.mjs          # build for tests: never talks to the real mailbox
 python3 tests/v21_test.py           # verb blitz, football duel, farm loss, league zones, badges, name lock
+python3 tests/news_test.py          # "what's new" after an update (texts in src/news.json, newest first)
 node tests/worker_unit.mjs          # the mailbox Worker against an in-memory KV
 python3 tests/mailbox_e2e.py        # mailbox in a real browser, Worker run locally (WRANGLER=…/wrangler)
 bash tests/mailbox_ci_test.sh       # server/turn-on.sh end to end with a stand-in Cloudflare API, git remote and gh

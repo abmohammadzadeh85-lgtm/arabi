@@ -1,0 +1,14 @@
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+ ⛅️ wrangler 4.168.0
+────────────────────
+Total Upload: 6.08 KiB / gzip: 2.42 KiB
+Your Worker has access to the following bindings:
+Binding                                                 Resource                  
+env.KV (***)               KV Namespace              
+env.TEACHER_SIG ("(hidden)")                            Environment Variable      
+
+Uploaded arabibazi (1.93 sec)
+Deployed arabibazi triggers (0.38 sec)
+  https://arabibazi.arabibazi.workers.dev
+Current Version ID: 0832be72-4313-41d8-98f2-1d8458356533
